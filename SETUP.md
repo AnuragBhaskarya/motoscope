@@ -6,13 +6,13 @@ in plain words what is happening, and what you need from them.
 
 ## 1. Get the project
 
-The repository is private. If you are not already inside a copy of it:
+The repository is public, so no sign-in is needed to copy it. If you are not already inside a copy of it:
 
 1. Ask nothing about the place. Use `~/Motoscope`, unless the person named one or that folder is taken.
 2. `git clone <link> ~/Motoscope`. On a new Mac, `git` may first open a window that offers Apple's command line tools: the person clicks Install, and
    you try again when it is done.
-3. If GitHub refuses, the Mac is not signed in. Install GitHub's tool with `brew install gh` if Homebrew is there, and ask the person to run
-   `gh auth login --web` in Terminal and choose GitHub.com, HTTPS, and yes for Git. Never ask for a password or a token.
+3. Signing in is only needed later, to send changes back: the owner runs `gh auth login --web` in Terminal and chooses GitHub.com, HTTPS, and yes for Git.
+   Never ask for a password or a token.
 4. Work inside that folder from now on, and read `CLAUDE.md` there.
 
 ## 2. Run setup
@@ -31,7 +31,7 @@ models. It fetches every clip and picture again from where it first came from, b
 | `STOPPED: ...` | the person must do that one thing. Give them the exact words or command, then run it again |
 | `NOT READY` | read the first `FAIL` and its file in `setup/log/`, fix the cause, and run it again |
 
-Only these need the person: installing Homebrew (it asks for their Mac password), signing in to GitHub, and updating macOS.
+Only these need the person: installing Homebrew (it asks for their Mac password) and updating macOS.
 
 ## 3. Adapt it to this computer
 
@@ -76,4 +76,4 @@ Written on 25 December 2026, on the Linux computer. Check these first, fix them 
 | `SKIPPED` in a test | something it needs is not on this computer. The text says what |
 | Memory | below 16 GB, close other programs during a render |
 | Moving between two computers | `git pull` before working and `git push` after. Two computers must not work on the same video at once: `library.db` cannot be merged |
-| The repository must stay **private** | it is the owner's working project, with pictures of other people's bikes and photos in `studio/approved/` |
+| The repository is **public** | never commit clips, voice recordings, finished videos, passwords or personal details. `.gitignore` keeps media out; look at `git status` before every push |
