@@ -3,7 +3,7 @@
 Makes bike review videos for a YouTube channel. A director agent plans each video and calls helper tools.
 
 **Status:** the finder tools and a first version of the studio (the editor) work. Newest: `videos/bullet-650-value`, the first with the user's own voiceover.
-Earlier tests: `videos/bullet-650-test`, and `videos/graph-demo` for the charts.
+Earlier test: `videos/bullet-650-test`. It is not an example of the style.
 The user approved the style on 25 December 2026 with `videos/bullet-650-value`. `DIRECTOR.md` is the playbook for planning.
 
 ## Goal of the first version

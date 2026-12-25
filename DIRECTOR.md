@@ -16,6 +16,7 @@ colours, fonts, blur and sound, and the camera and light of `Suspense` and `Part
 
 ## Before you plan
 
+- Only `videos/bullet-650-value` shows the approved quality. Never take another test video as an example, and do not copy that one's pattern either.
 - `status <name>` lists what the last videos opened with, ended with, and which signature scenes they used. Avoid those from the start.
 - List the clips and pictures you already have. A scene that needs footage nobody has found gets a second idea beside it.
 - Then write the plan as one line per scene, before any `plan.json`: words spoken, seconds, template, what moves, what it hands on. Show the user this.
@@ -54,8 +55,8 @@ Movement always has a cause. If nothing pushed it, it should not move.
 
 ## Core scenes and signature scenes
 
-**Core** scenes belong to the channel. Choose from them freely in any video, usually three to six, and adapt them: `Suspense`, `Reveal`, `Parts`, `Engine`, `Measure`, `BigBehind`, `Bars`,
-`Curve`, `PhotoDepth`, `HonestPart`, `Price`, `Footage`. Change the part, the side, the order, the light and what comes before. Never two alike in a row.
+**Core** scenes belong to the channel. Choose from them freely in any video, usually three to six, and adapt them: `Suspense`, `Reveal`, `Parts`, `Engine`, `Measure`, `BigBehind`,
+`PhotoDepth`, `HonestPart`, `Price`, `Footage`. Change the part, the side, the order, the light and what comes before. Never two alike in a row.
 
 **Showing a part.** When the voice names a part, choose by what is said about it:
 
@@ -74,6 +75,9 @@ If the part cannot be seen from the side the bike is photographed from, use foot
 
 **Signature** scenes are remembered, and lose their power when repeated. They are all the others: `CountryMap`, `DotColumns`, `Garage`, `Balance`, `Versus`,
 `Weight`, `Race`, `Duel`, `Split`, `Rings`, `YearCount`, `Launch`, `Lowest`. Use at most two from the last video, once each.
+
+**Plain charts** are the old look, and not a free choice. `Bars` is a last resort: compare bikes with `Race`, `Duel` or `Balance`, or a new scene, first. `Curve` is only
+for a long trend, about 8 points or more, and not until it has been restyled to match the approved look. For fewer points use `DotColumns` or a new scene.
 
 **New** scenes go in the video's `scenes/index.tsx`. Make at least one, and one for each 3 to 4 minutes of a long video. Two good ones beat five quick ones.
 Write beside each what you would show if it does not work out. One idea may run over two lines of the script: make it one scene if it fits in 7.5 s,

@@ -1,8 +1,0 @@
-{
-  "id": "kawasaki-w800", "bike": "Kawasaki W800 ABS", "color": "Pearl Crystal White (2026)", "faces": "right",
-  "cutout": "assets/pictures/kawasaki-w800-official-side-view-2026-wh-i4a8356de-cutout.png", "picture": "pic:i4a8356de",
-  "picture_source": "https://www.gearpatrol.com/motorcycles/2026-kawasaki-w800-abs/ (Kawasaki press picture)",
-  "size": [1429, 837], "wheelbase_in": 57.7,
-  "points": {"rear_axle": [258, 622], "front_axle": [1221, 622], "ground": [740, 832], "seat": [545, 340], "tank": [850, 290], "engine": [780, 560], "headlight": [1125, 235], "bars": [900, 165], "exhaust": [370, 682], "tail": [30, 340]},
-  "engine_mask": [[690,395],[860,390],[880,450],[940,470],[945,560],[890,680],[640,680],[640,560],[740,520]]
-}

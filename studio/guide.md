@@ -99,8 +99,8 @@ Approve each new clip in clipfinder, or its source stays unknown.
 | `Weight` | `value, unit, hitAt, note, noteAt` | number behind the bike |
 | `Price` | `label, value, valueAt, extra, extraAt, small` | bike to the left |
 | `YearCount` | `from, to, at, stopAt` | years pass while the number stays in place |
-| `Curve` | `title, sub, points, stops, marks, drop, credit, shots` | change over time, 4 points or more. The bike rides the line. `stops` say which point is reached on which word. `marks` print a value; `"align": "side"` for the last one |
-| `Bars` | `rows, sets, gap, credit, shots` | 2-3 bikes. A second set turns the same bars into another measure. `gap` shows a difference |
+| `Curve` | `title, sub, points, stops, marks, drop, credit, shots` | **old look: not until it is restyled.** A long trend, about 8 points or more. The bike rides the line. `stops` say which point is reached on which word. `marks` print a value; `"align": "side"` for the last one |
+| `Bars` | `rows, sets, gap, credit, shots` | **old look: last resort.** Use `Race`, `Duel` or `Balance` first. 2-3 bikes. A second set turns the same bars into another measure. `gap` shows a difference |
 | `Versus` | `bikes, names, values, unit, valueAt, gap, shots` | two bikes at true scale on a balance. List both in the plan's `bikes` |
 | `BigBehind` | `text` or `value, prefix`, `at, size, x, y, small` | one huge word or price rises behind the bike |
 | `Duel` | `rival, says, name, own, price, gap, gapAt, rivalAt` | the difference lands first, then the rival rolls in on its name. Our bike at x=505 |
