@@ -63,9 +63,10 @@ Movement always has a cause. If nothing pushed it, it should not move.
 |---|---|
 | gives numbers about the engine | `Engine`: close, the rest dark, figures beside it |
 | goes through several parts, or names one in passing | `Parts`, about 1.5 s each, on the exact word |
+| stays on one part because it matters: a feature, a change, a surprise | `Parts` with `alone`, which lifts it out of the dark bike, 2 s or more. One or two in a row; if every part is special, none is |
 | gives a size | `Measure` |
 | says how it feels, sounds or is made | real close-up footage or a photo of that part |
-| says what is wrong with it | the part alone in cold light, few words |
+| says what is wrong with it | `Parts` with `alone` and cold `light`, few words |
 | does not name a part | no part. Do not point at things nobody is talking about |
 
 A part comes back a second time only if there is something new to say. The point must exist in the bike's rig; if it does not, add it there.

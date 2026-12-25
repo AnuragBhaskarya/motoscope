@@ -65,3 +65,5 @@ A check is better than a note, so add one wherever a computer can see the proble
 | Dark greys were slightly green | ffmpeg's fast colour conversion rounds red and blue down | `accurate_rnd+full_chroma_int` in `blur.py` | grey 9 must come back as 9, 9, 9 |
 | Cheaper blur damaged letters | steps between two moments were guessed from movement | every moment in the blur is really drawn | comparison with 16 real moments |
 | `sound` failed on a video without a voice | loudness of silence is not a number, and JSON cannot hold that | the value is left empty | |
+| The storyboard would be empty on a Mac | it wrote times with ffmpeg's `drawtext`, which many ffmpeg builds do not have | `board.py` draws it | `setup.sh check` |
+| Between a lone part and the next one the bike flashed bright | the dark ended before the next light came | the dark lasts until the next part has its light | |

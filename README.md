@@ -2,6 +2,8 @@
 
 Tools for making bike review videos. The plan and its progress are in `PROJECT.md`.
 
+> **Agent: were you asked to set this up?** Read `SETUP.md` and follow it to the end. It is made so that the link and "set it up for me" are enough.
+
 | Folder | What it holds |
 |---|---|
 | `tools/clipfinder/` | Finds and cuts short clips from YouTube |
@@ -9,52 +11,26 @@ Tools for making bike review videos. The plan and its progress are in `PROJECT.m
 | `tools/mapmaker/` | Makes maps of a country for the studio |
 | `studio/` | Turns a video's plan into the video, with Remotion. Its `guide.md` says how |
 | `videos/` | One folder for each video |
+| `setup.sh`, `setup/` | Sets up and tests a new computer |
 | `DIRECTOR.md` | How to plan a video. For the agent that directs it |
 
 ## Set up
 
-Needs Python 3.11+, `ffmpeg` and `node`. From this folder:
-
 ```bash
-python -m venv .venv
-.venv/bin/pip install -e "./tools/clipfinder[mcp]" -e "./tools/picfinder[mcp]" -e "./tools/mapmaker[mcp]"
-.venv/bin/clipfinder doctor
-.venv/bin/picfinder doctor
-.venv/bin/mapmaker doctor
+./setup.sh
 ```
 
-mapmaker needs one border file. `tools/mapmaker/README.md` has the command.
-
-The studio also needs its packages once:
-
-```bash
-npm --prefix studio install
-```
-
-And its speech tools once, in their own environment. `voice` uses them. The stand-in voice also needs `en_US-ryan-high.onnx` and its `.json`
-from the Piper voices page in `studio/models/`.
-
-```bash
-python -m venv studio/.speech
-studio/.speech/bin/pip install faster-whisper piper-tts
-studio/.speech/bin/python -c "from faster_whisper import WhisperModel as W; [W(m, download_root='studio/models/hf/hub') for m in ('small.en', 'base.en')]"
-```
+It installs everything, tunes itself to the computer and tests it. `SETUP.md` explains it. It works on macOS 15 or newer and on Linux.
 
 Remotion is free for individuals and companies of up to 3 people. Larger companies need a paid license.
 
 ## Test
 
 ```bash
-.venv/bin/python -m unittest discover tools/clipfinder/tests
-.venv/bin/python -m unittest discover tools/picfinder/tests
-.venv/bin/python -m unittest discover tools/mapmaker/tests
+./setup.sh check
 ```
 
-After changing the studio, check that the approved look is the same:
-
-```bash
-node studio/studio.mjs approved bullet-650-value
-```
+`./setup.sh check quick` takes about a minute: the tools, their tests, every plan, and whether the approved look is unchanged. Run it after changing the studio.
 
 ## Adding a tool
 

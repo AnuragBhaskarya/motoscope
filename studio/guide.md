@@ -12,6 +12,7 @@ It turns `videos/<name>/plan.json` into a video. Work in this order. Every comma
 | `joins <name>` | every frame around each change of picture, small, with its movement measured. Add times to check only those; any moment works. **Look at `review/joins.jpg`** |
 | `check <name>` | storyboard, plus a search for small, clipped, colliding or too-short text. **Look at the storyboard** |
 | `approved <name>` | compares every scene with the look the user approved. Run it after changing the studio |
+| `tune <name>` | measures the fastest settings for this computer. `setup.sh` runs it |
 | `sound <name>` | music and sound effects under the voice. `render` does this by itself |
 | `render <name>` | the video, with motion blur on fast frames; scenes that did not change are reused. `draft` leaves the blur out, `only:<id>,<id>` makes some scenes, for example a finished chapter |
 
@@ -91,7 +92,7 @@ Approve each new clip in clipfinder, or its source stays unknown.
 | `Footage` | `shots`: `src, at`, and optional `from, rate, still, join, zoom, origin, label, labelAt, credit` | the first shot starts with the scene; each lasts until the next |
 | `Reveal` | `kicker, name, number, at, nameAt` | name stands behind the bike, so keep the bike low. `"leave": 0.3` when another stage scene follows |
 | `Suspense` | `at, words` (`text, at`, and `hot` for the orange one), `lampAt` | the bike in the dark, a question, then the headlight wakes. The next scene answers it. Camera and light are automatic |
-| `Parts` | `parts`: `part, text, at`, optional `note, side, zoom` | goes from part to part, lights it and names it. `part` is a point of the bike rig. Camera and light are automatic. About 1.5 s each |
+| `Parts` | `parts`: `part, text, at`, optional `note, side, zoom, alone` | goes from part to part, lights it and names it. `"alone": true` lifts the part out of the bike while the rest goes dark; it needs an outline in the bike's file (engine, tank, headlight and exhaust on the Bullet 650). Give a lone part 1.9 s or more. `part` is a point of the bike rig. Camera and light are automatic. About 1.5 s each |
 | `Engine` | `title, figures` (`value, label, at`) | keep the engine left of x=700. The moving pistons are for a twin |
 | `HonestPart` | `words` (three) | bike to the right |
 | `Measure` | `label, value, unit, valueAt, to` | uses the bike's real scale. Inches only for now |
@@ -175,5 +176,6 @@ For something new, write a scene in the video's `scenes/index.tsx`. Every video 
 
 Save a square side view facing right with `picfinder --no-bg`, in the colour sold in that market, at least 1400 px wide. Look first at the maker's own
 page for that market: its feature or "hotspot" picture is often a large, clean cutout. Put its id in `picture`. Copy
-`videos/bullet-650-test/bikes/bullet-650.json`, set its points in cutout pixels, then run `studio/python/prep_bike.py videos/<name> <bike-id>`.
+`videos/bullet-650-test/bikes/bullet-650.json`, set its points and outlines in cutout pixels (`engine_mask`, and `part_masks` for every part that may stand alone; follow the
+edge closely, zoomed in with a grid), then run `studio/python/prep_bike.py videos/<name> <bike-id>`.
 `seat_in_from_picture` should be close to the published seat height; if not, the axle points are wrong.

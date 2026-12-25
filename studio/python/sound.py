@@ -139,5 +139,5 @@ m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp), "-af", "loudnorm=I
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"volume={-14 - float(m['input_i']):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), str(audio / "mix.wav")], check=True); tmp.unlink()
 ear = lambda x: band(x, 300, 4000); on = lvl > .04; db = lambda a: 20 * np.log10(np.sqrt((a[on] ** 2).mean()) + 1e-9); gap = db(ear(voice)) - db(ear(under.mean(1)))
 if gap < 9: warn.append(f"The voice is only {gap:.0f} dB above music and effects. It should be at least 9.")
-report.sort(key=lambda x: x["at"]); o = {"ok": True, "file": str(audio / "mix.wav"), "voice_above_the_rest_dB": round(gap, 1) if np.isfinite(gap) else None, "music": info, "sounds": len(report), "warnings": warn}
+report.sort(key=lambda x: x["at"]); o = {"ok": True, "file": "assets/audio/mix.wav", "voice_above_the_rest_dB": round(gap, 1) if np.isfinite(gap) else None, "music": info, "sounds": len(report), "warnings": warn}
 (video / "review/sound.json").write_text(json.dumps({**o, "list": report}, indent=1)); print(json.dumps(o, indent=1))

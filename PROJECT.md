@@ -47,7 +47,8 @@ clips and pictures are named by their library id, so `get` can fetch the same on
 - The faster something moves, the smaller it must be. Fast frames get motion blur; still text stays sharp.
 - The approved video is a yardstick for quality, not a pattern. Core scenes return and adapt; signature scenes stay rare; `plan` refuses repetition.
 - The goal is a 15 to 20 minute video of the same quality, planned and drawn chapter by chapter.
-- Versions are kept in git on this computer. `approved-1` is the version the user approved.
+- The project works on Linux and on a Mac from the same code. `setup.sh` prepares a new computer and tests it.
+- Versions are kept in git, in a private GitHub repository. It holds no media: clips, pictures, voices and finished videos stay on the computer, and `setup/media.py` fetches clips and pictures again by their ids. `approved-1` is the version the user approved.
 - No spoilers: nothing is on screen before the voice names it. `check` tests this.
 - No scene is longer than 7.5 s, and a video opens with movement and its first number at once.
 - Maps of India use India's own view of its borders. Dots on a map show an amount, and the video says what one dot is.

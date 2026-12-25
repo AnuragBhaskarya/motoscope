@@ -9,7 +9,7 @@ const glide = Easing.bezier(0.55, 0, 0.2, 1); // leaves gently, arrives gently
 export type XY = [number, number];
 /** Put the bike point `focus` at screen position `on`, at `zoom` screen pixels per cutout pixel. */
 export type Pose = {at: number; focus: string | XY; zoom: number; on: XY; dur?: number; push?: number};
-export type Rig = {id: string; size: XY; wheelbase_in: number; points: Record<string, XY>};
+export type Rig = {id: string; size: XY; wheelbase_in: number; points: Record<string, XY>; parts?: Record<string, [number, number, number, number]>}; // parts: middle x, y, width, height
 export type Scene = {id: string; template: string; start: number; end: number; show: number; join?: Join; camera?: Pose[]; props: any; ends?: string};
 export type Plan = {fps: number; duration: number; audio?: string; rig: Rig; bikes: Record<string, Rig>; scenes: Scene[]; frames?: string};
 

@@ -1,5 +1,6 @@
 @PROJECT.md
 
+- If `.venv` is missing, this computer is not set up yet: follow `SETUP.md` first.
 - Read `LESSONS.md` before changing the studio or making a video. Add a row after fixing a problem.
 - Before planning a video, read `DIRECTOR.md`. `videos/bullet-650-value` is the approved quality, never a pattern to copy.
 - After changing the studio, run `node studio/studio.mjs approved bullet-650-value`. It must say nothing changed.

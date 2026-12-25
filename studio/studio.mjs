@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node studio.mjs <new|status|voice|plan|sound|stills|joins|check|render> <video name>. Prints one JSON object. See guide.md.
+// node studio.mjs <new|status|voice|plan|sound|stills|joins|check|approved|tune|render> <video name>. Prints one JSON object. See guide.md.
 import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import fs from 'node:fs';
@@ -11,7 +11,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.dirname(H
 const [cmd, name, ...rest] = process.argv.slice(2);
 const done = (o, code = 0) => { console.log(JSON.stringify(o, null, 1)); process.exit(code); };
 const fail = (error, more = {}) => done({ok: false, error, ...more}, 1);
-if (!cmd || !name) fail('Use: node studio.mjs <new|status|voice|plan|sound|stills|joins|check|render> <video name>');
+if (!cmd || !name) fail('Use: node studio.mjs <new|status|voice|plan|sound|stills|joins|check|approved|tune|render> <video name>');
 if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) fail('A video name uses only small letters, numbers and dashes.');
 const DIR = path.join(ROOT, 'videos', name), at = (...p) => path.join(DIR, ...p);
 const read = (f) => JSON.parse(fs.readFileSync(at(f), 'utf8'));
@@ -82,10 +82,12 @@ const scenes = raw.scenes.map((s) => walk(s)).map((s, i, a) => ({...s, end: a[i 
 // A joined picture is on screen a little before its cue. "show" is that moment.
 const early = (x, start) => cue(start - (x.join && x.join.type !== 'wipe' ? x.join.dur : 0));
 for (const s of scenes) { s.show = early(s, s.start); (s.props.shots ?? []).forEach((x, i, all) => { if (i === 0) { x.at = s.start; x.join = s.template === 'Footage' && s.join?.type === 'wipe' ? s.join : undefined; x.show = s.show; } else x.show = early(x, x.at); x.until ??= all[i + 1]?.at ?? s.end; }); }
+// Outlined parts of a bike in stage units: middle x, y, width, height.
+const partBoxes = (own) => { const u = 600 / (own.points.front_axle[0] - own.points.rear_axle[0]); return Object.fromEntries(Object.entries({engine: own.engine_mask, ...own.part_masks}).filter(([, m]) => m).map(([k, m]) => { const X = m.map((p) => p[0]), Y = m.map((p) => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y); return [k, [(a + b) / 2, (c + d) / 2, b - a, d - c].map((n) => Math.round(n * u * 100) / 100)]; })); };
 // Some stage scenes find their own camera and light, so the plan need not. Anything written in the plan wins.
 scenes.forEach((s, i) => { const next = scenes[i + 1], cut = i === 0 || (s.join && !ON_STAGE.has(scenes[i - 1].template)), first = cut ? {dur: 0, at: cue(s.show - 0.1)} : {};
-  if (s.template === 'Parts') { const all = JSON.parse(fs.readFileSync(at(`bikes/${raw.bike}.json`), 'utf8')).points; for (const p of s.props.parts) if (!all[p.part]) problems.push(`Scene "${s.id}": the bike has no point "${p.part}". It has: ${Object.keys(all).join(', ')}.`);
-    s.camera ??= [...(cut ? [{focus: 'ground', zoom: 1.2, on: [960, 935], ...first}] : []), ...s.props.parts.map((p, k) => ({at: cue(p.at - 0.45), focus: p.part, zoom: p.zoom ?? 1.7, on: p.side === 'left' ? [1240, 590] : [680, 590], dur: 0.95}))]; s.props.light ??= [{at: cue(s.show - 0.1), bike: 1, room: 0.85, rim: 0.3, dur: cut ? 0 : 0.5}]; }
+  if (s.template === 'Parts') { const own = JSON.parse(fs.readFileSync(at(`bikes/${raw.bike}.json`), 'utf8')), all = own.points, boxes = partBoxes(own); for (const p of s.props.parts) if (p.alone && !boxes[p.part]) problems.push(`Scene "${s.id}": "${p.part}" has no outline, so it cannot stand alone. Outlined: ${Object.keys(boxes).join(', ')}. Add it to "part_masks" in bikes/${raw.bike}.json and run prep_bike.py, or leave out "alone".`); else if (p.alone && !fs.existsSync(at(`bikes/${raw.bike}/${p.part === 'engine' ? 'engine' : `part-${p.part}`}.png`))) problems.push(`The part "${p.part}" has no picture yet. Run: studio/python/prep_bike.py videos/${name} ${raw.bike}`); else if (!all[p.part]) problems.push(`Scene "${s.id}": the bike has no point "${p.part}". It has: ${Object.keys(all).join(', ')}.`);
+    s.camera ??= [...(cut ? [{focus: 'ground', zoom: 1.2, on: [960, 935], ...first}] : []), ...s.props.parts.map((p) => { const b = p.alone && boxes[p.part]; return b ? {at: cue(p.at - 0.45), focus: [b[0], b[1]], zoom: p.zoom ?? Math.min(1.9, 1200 / b[2]), on: b[2] > 450 ? [960, 730] : p.side === 'left' ? [1260, 600] : [640, 600], dur: 0.95} : ({at: cue(p.at - 0.45), focus: p.part, zoom: p.zoom ?? 1.7, on: p.side === 'left' ? [1240, 590] : [680, 590], dur: 0.95}); })]; s.props.light ??= [{at: cue(s.show - 0.1), bike: 1, room: 0.85, rim: 0.3, dur: cut ? 0 : 0.5}]; }
   if (s.template === 'Suspense') { s.camera ??= [{focus: 'ground', zoom: 1.0, on: [1300, 950], push: 0.018, at: cue(s.show - 0.1), dur: cut ? 0 : 1.1}]; s.props.light ??= [{at: cue(s.show - 0.1), bike: 0.05, room: 0.1, rim: 1, dur: cut ? 0 : 0.5}, {at: s.props.lampAt, bike: 0.2, room: 0.2, rim: 1, dur: 0.4}];
     if (next && ON_STAGE.has(next.template) && !next.props.light) next.props.light = [{at: cue(next.start - 0.05), bike: 1, room: 1, rim: 0.3, dur: 0.35}]; } });
 scenes.forEach((s, i) => { if (s.end - s.start < 0.4) problems.push(`Scene "${s.id}" lasts only ${(s.end - s.start).toFixed(2)} s.`);
@@ -107,7 +109,7 @@ if (raw.style !== VERSION) problems.push(`The plan was made for style ${raw.styl
 const bikes = {}; let unit = 1;
 for (const id of [...(raw.bikes ?? []).filter((x) => x !== raw.bike), raw.bike]) { // the main bike comes last, so "unit" is its scale
   const own = read(`bikes/${id}.json`); unit = 600 / (own.points.front_axle[0] - own.points.rear_axle[0]); const sc = (p) => p.map((n) => Math.round(n * unit * 100) / 100);
-  bikes[id] = {id, wheelbase_in: own.wheelbase_in, size: sc(own.size), points: Object.fromEntries(Object.entries(own.points).map(([k, p]) => [k, sc(p)]))};
+  bikes[id] = {id, wheelbase_in: own.wheelbase_in, size: sc(own.size), points: Object.fromEntries(Object.entries(own.points).map(([k, p]) => [k, sc(p)])), parts: partBoxes(own)};
   if (own.picture) asset(own.picture); else problems.push(`bikes/${id}.json has no "picture" id, so its source is unknown.`);
   if (!fs.existsSync(at(`bikes/${id}/bike.png`))) problems.push(`Bike "${id}" has no layers. Run: studio/python/prep_bike.py videos/${name} ${id}`);
 }
@@ -144,24 +146,47 @@ for (const d of fs.readdirSync(TMP)) { const m = /^motoscope-(\d+)$/.exec(d); if
 process.env.TMPDIR = mine; process.on('exit', () => fs.rmSync(mine, {recursive: true, force: true})); for (const x of ['SIGINT', 'SIGTERM']) process.on(x, () => process.exit(1));
 process.on('uncaughtException', (e) => fail(e.message.slice(0, 600), {frame: e.frame ?? null}));
 const {bundle} = await import('@remotion/bundler');
-const {selectComposition, renderFrames, renderMedia, renderStill, openBrowser} = await import('@remotion/renderer');
-const browserExecutable = ['/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find((p) => fs.existsSync(p)) ?? null;
+const {selectComposition, renderFrames, renderMedia, renderStill, openBrowser, ensureBrowser} = await import('@remotion/renderer');
+// Every computer is different. `tune` measures what is fastest here and keeps it in .cache/machine.json; until then these are safe guesses.
+const MAC = process.platform === 'darwin', GB = os.totalmem() / 2 ** 30, CORES = os.availableParallelism(), MACHINE = path.join(HERE, '.cache/machine.json');
+const machine = {gl: MAC ? 'angle' : 'angle-egl', tabs: Math.max(1, Math.min(6, CORES - 1, Math.floor(GB / 2.4))), ...(fs.existsSync(MACHINE) ? JSON.parse(fs.readFileSync(MACHINE, 'utf8')) : {})};
+// Linux uses the Chrome that is installed. A Mac, or MOTOSCOPE_BROWSER=download, uses the one Remotion downloads, so an update of Chrome never changes a video.
+const wanted = process.env.MOTOSCOPE_BROWSER, browserExecutable = wanted === 'download' ? null : wanted ?? (MAC ? null : ['/usr/bin/google-chrome-stable', '/usr/bin/chromium'].find((p) => fs.existsSync(p)) ?? null);
+const chrome = {browserExecutable, logLevel: 'error', ...(browserExecutable ? {} : {chromeMode: 'chrome-for-testing'})}, open = (gl = machine.gl) => openBrowser('chrome', {...chrome, chromiumOptions: gl ? {gl} : {}});
+if (!browserExecutable) await ensureBrowser({logLevel: 'error', chromeMode: 'chrome-for-testing'});
+if (MAC) spawn('caffeinate', ['-i', '-w', String(process.pid)], {stdio: 'ignore'}).on('error', () => {}); // a Mac must not fall asleep in the middle of a render
+/** Free memory in MB. */
+const free = () => { if (MAC) { const m = /free percentage:\s*(\d+)/.exec(spawnSync('memory_pressure', ['-Q'], {encoding: 'utf8'}).stdout ?? ''); return m ? GB * 1024 * m[1] / 100 : 4000; }
+  const m = fs.existsSync('/proc/meminfo') && /MemAvailable:\s+(\d+)/.exec(fs.readFileSync('/proc/meminfo', 'utf8')); return m ? m[1] / 1024 : 4000; };
+const tabsNow = () => { const f = free(); return f < 1800 ? Math.min(2, machine.tabs) : Math.max(1, Math.min(machine.tabs, Math.floor(f / 550))); };
 const serveUrl = await bundle({entryPoint: path.join(HERE, 'src/index.tsx'), publicDir: DIR, webpackOverride: (c) => ({...c, resolve: {...c.resolve,
   modules: [path.join(HERE, 'node_modules'), 'node_modules'], alias: {...c.resolve?.alias, '@video': DIR, '@studio': path.join(HERE, 'src')}}})});
-const inputProps = {plan, probe: cmd !== 'render'}, common = {serveUrl, inputProps, browserExecutable, chromeMode: 'chrome-for-testing', logLevel: 'error', timeoutInMilliseconds: 90000};
-if (browserExecutable) delete common.chromeMode;
+const inputProps = {plan, probe: cmd !== 'render'}, common = {serveUrl, inputProps, ...chrome, timeoutInMilliseconds: 90000};
 const composition = await selectComposition({...common, id: 'Video'}), total = composition.durationInFrames;
 
+if (cmd === 'tune') {
+  // Draws the same pictures in several ways and keeps the fastest. Close other programs first.
+  const N = 10, times = Array.from({length: N * 4}, (_, i) => Math.floor((i + 0.5) / (N * 4) * total)), props = {plan: {...plan, audio: undefined}, times, cols: 2, rows: 2}, tried = [];
+  const time = async (gl, tabs) => { let b, size = 0; try { b = await open(gl); const c = {...common, puppeteerInstance: b, inputProps: props}, composition = await selectComposition({...c, id: 'Sheet'}), run = () => renderFrames({...c, composition, frameRange: [0, N - 1], outputDir: null, imageFormat: 'jpeg', jpegQuality: 95, concurrency: tabs, onStart: () => {}, onFrameUpdate: () => {}, muted: true, onFrameBuffer: (x) => { size += x.length; }});
+      if (!tried.length) await run(); size = 0; const z = Date.now(); await run(); const r = {gl, tabs, ms_per_frame: Math.round((Date.now() - z) / N / 4), kb: Math.round(size / 1024)}; tried.push(r); console.error(JSON.stringify(r)); return r;
+    } catch (e) { const r = {gl, tabs, ms_per_frame: 1e9, error: e.message.slice(0, 160)}; tried.push(r); return r; } finally { await b?.close({silent: true}); } };
+  let best = await time(MAC ? 'angle' : 'angle-egl', Math.min(3, CORES)); const other = await time(null, best.tabs); if (other.ms_per_frame < best.ms_per_frame * 0.95) best = other;
+  if (best.error) fail(`The browser could not draw: ${best.error}`, {tried});
+  for (const tabs of [4, 5, 6, 8, 10]) { if (tabs > CORES || tabs * 550 > free()) break; const r = await time(best.gl, tabs); if (r.ms_per_frame < best.ms_per_frame * 0.96) best = r; else if (r.ms_per_frame > best.ms_per_frame * 1.05) break; }
+  const odd = tried.filter((r) => r.kb && Math.abs(r.kb / best.kb - 1) > 0.05); // pictures of a different size are not the same pictures
+  fs.mkdirSync(path.dirname(MACHINE), {recursive: true}); fs.writeFileSync(MACHINE, JSON.stringify({gl: best.gl, tabs: best.tabs}, null, 1));
+  done({ok: true, computer: {system: `${process.platform} ${process.arch}`, cores: CORES, memory_GB: Math.round(GB)}, best, tried, ...(odd.length ? {warning: 'Some settings drew different pictures. Run `approved`.', odd} : {})});
+}
 if (cmd === 'stills') {
   // Chosen moments only: stills <name> 1.5 8 12.2
-  const puppeteerInstance = await openBrowser('chrome', {browserExecutable, logLevel: 'error'}), files = [], secs = rest.map(Number), queue = [...secs]; fs.mkdirSync(at('review/stills'), {recursive: true});
+  const puppeteerInstance = await open(), files = [], secs = rest.map(Number), queue = [...secs]; fs.mkdirSync(at('review/stills'), {recursive: true});
   const work = async () => { for (let t; (t = queue.shift()) !== undefined;) { const output = at(`review/stills/${t.toFixed(2)}.jpg`); await renderStill({...common, puppeteerInstance, composition, frame: Math.min(total - 1, Math.round(t * plan.fps)), output, imageFormat: 'jpeg', jpegQuality: 88, scale: 1}); files.push(output); } };
   await Promise.all([work(), work(), work()]); await puppeteerInstance.close({silent: true}); done({ok: true, files: files.sort()});
 }
 if (cmd === 'approved') {
   // Guards the look the user approved: one picture from every scene of an approved video, compared with the saved one. `approved <name> save` keeps the present look, only after the user has approved it.
   const dir = path.join(HERE, 'approved', name), tmp = path.join(mine, 'approved'), save = rest[0] === 'save'; fs.mkdirSync(tmp, {recursive: true}); if (!save && !fs.existsSync(dir)) fail(`There are no approved pictures of "${name}".`); if (save) fs.mkdirSync(dir, {recursive: true});
-  const times = scenes.map((s) => Math.round((s.start + 0.7 * (s.end - s.start)) * plan.fps)), props = {plan: {...plan, audio: undefined}, times, cols: 2, rows: 2}, puppeteerInstance = await openBrowser('chrome', {browserExecutable, logLevel: 'error', chromiumOptions: {gl: 'angle-egl'}});
+  const times = scenes.map((s) => Math.round((s.start + 0.7 * (s.end - s.start)) * plan.fps)), props = {plan: {...plan, audio: undefined}, times, cols: 2, rows: 2}, puppeteerInstance = await open();
   await renderFrames({...common, puppeteerInstance, inputProps: props, composition: await selectComposition({...common, puppeteerInstance, inputProps: props, id: 'Sheet'}), frameRange: [0, Math.ceil(times.length / 4) - 1], outputDir: null, imageFormat: 'jpeg', jpegQuality: 92, scale: 1 / 3, concurrency: 2, onStart: () => {}, onFrameUpdate: () => {}, muted: true, onFrameBuffer: (b, f) => fs.writeFileSync(path.join(tmp, `${f}.jpg`), b)});
   await puppeteerInstance.close({silent: true}); const r = spawnSync(PY, [path.join(HERE, 'python/approved.py'), tmp, dir, save ? 'save' : 'compare', at('review/approved.jpg'), ...scenes.map((s) => s.id)], {encoding: 'utf8'}); if (r.status) fail(r.stderr.slice(-400)); const o = JSON.parse(r.stdout); done(o, o.ok ? 0 : 1);
 }
@@ -169,7 +194,7 @@ if (cmd === 'joins') {
   // Every frame around each change of picture, small. Much faster than a render: joins <name>, or joins <name> 11.4 for one.
   const dir = path.join(HERE, '.cache', `joins-${name}`), F = (t) => Math.round(t * plan.fps); fs.rmSync(dir, {recursive: true, force: true}); fs.mkdirSync(dir, {recursive: true});
   const all = [...new Set(scenes.flatMap((x, i) => [...(i ? [F(x.start)] : []), ...(x.props.shots ?? []).slice(1).map((y) => F(y.at))]))].sort((a, b) => a - b);
-  const pick = rest.length ? rest.map((r) => all.find((j) => Math.abs(j / plan.fps - +r) < 0.15) ?? F(+r)) : all, puppeteerInstance = await openBrowser('chrome', {browserExecutable, logLevel: 'error'});
+  const pick = rest.length ? rest.map((r) => all.find((j) => Math.abs(j / plan.fps - +r) < 0.15) ?? F(+r)) : all, puppeteerInstance = await open();
   for (const j of pick) { const range = [Math.max(0, j - 16), Math.min(total - 1, j + 7)];
     await renderFrames({...common, puppeteerInstance, inputProps: {plan, probe: false}, composition, outputDir: null, imageFormat: 'jpeg', jpegQuality: 85, scale: 0.25, concurrency: 3, frameRange: range, onStart: () => {}, onFrameUpdate: () => {}, muted: true,
       onFrameBuffer: (b, f) => fs.writeFileSync(path.join(dir, `${String(j).padStart(5, '0')}-${f}.jpg`), b)}); }
@@ -192,7 +217,7 @@ if (cmd === 'check') {
   const said = new Map(); for (const l of lines) for (const w of l.words) { const k = norm(w.w); if (k.length > 2 || /\d/.test(k)) if (!said.has(k)) said.set(k, w.s); }
   for (const [text, t] of seen) for (let last = -9, ws = text.split(/[\s/]+/), i = 0; i < ws.length; i++) { const w = ws[i], k = norm(w), s = said.get(k); if (s === undefined || COMMON.has(k)) continue; const phrase = t >= last - 0.4 && s - last < 1.5; last = s; if (t < s - 0.4 && !phrase) found.set(`Spoiler: "${text}" shows at ${t.toFixed(1)} s, but "${w}" is first said at ${s.toFixed(1)} s`, 1); }
   const files = fs.readdirSync(dir).sort(); files.forEach((f, i) => fs.renameSync(path.join(dir, f), path.join(dir, `tmp${String(i).padStart(4, '0')}.jpg`)));
-  const cols = 6, st = files.length; spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', path.join(dir, 'tmp%04d.jpg'), '-vf', `scale=320:-2,drawtext=text='%{eif\\:t*${every}/${plan.fps}\\:d}.%{eif\\:mod(t*${every}*10/${plan.fps}\\,10)\\:d}s':fontcolor=yellow:box=1:boxcolor=black:fontsize=15:x=3:y=3,tile=${cols}x${Math.ceil(st / cols)}`, '-frames:v', '1', at('review/storyboard.jpg')], {stdio: 'inherit'});
+  spawnSync(PY, [path.join(HERE, 'python/board.py'), dir, String(every / plan.fps), at('review/storyboard.jpg')], {stdio: 'inherit'});
   const issues = [...found].map(([k, v]) => Array.isArray(v) ? `${k} at ${v[0]}${v.length > 1 ? `-${v[v.length - 1]}` : ''} s` : k);
   fs.writeFileSync(at('review/check.json'), JSON.stringify({checked: new Date().toISOString(), issues}, null, 1));
   // Where the eye goes: to what is new and big, else to the bike, else to the middle of the picture. review/eye.jpg draws it.
@@ -211,8 +236,8 @@ if (cmd === 'render') {
   const sum = (list) => { const h = createHash('sha1'); for (const f of [...new Set(list)].sort()) h.update(fs.readFileSync(f)); return h.digest('hex'); };
   const base = sum([...shared, path.join(SRC, 'index.tsx'), ...tree(path.join(HERE, 'assets')), ...tree(at('bikes')), path.join(HERE, 'python/blur.py')]), memo = {}, codeOf = (t) => memo[t] ??= sum([...follow(own(t))]), maps = fs.existsSync(at('assets/maps')) ? sum(tree(at('assets/maps'))) : '';
   // Fast frames get motion blur. `render <name> draft` leaves it out.
-  const draft = rest.includes('draft'), only = rest.find((r) => r.startsWith('only:'))?.slice(5).split(','), puppeteerInstance = await openBrowser('chrome', {browserExecutable, logLevel: 'error', chromiumOptions: {gl: 'angle-egl'}}); let blurred = 0;
-  const parts = [], made = [], F = (t) => Math.round(t * plan.fps), t0 = Date.now(), free = () => +(/MemAvailable:\s+(\d+)/.exec(fs.existsSync('/proc/meminfo') ? text('/proc/meminfo') : '')?.[1] ?? 4e6) / 1024;
+  const draft = rest.includes('draft'), only = rest.find((r) => r.startsWith('only:'))?.slice(5).split(','), puppeteerInstance = await open(); let blurred = 0;
+  const parts = [], made = [], F = (t) => Math.round(t * plan.fps), t0 = Date.now();
   // Clips become pictures, served from here while their scene is drawn.
   const pics = path.join(mine, 'clips'); fs.mkdirSync(pics, {recursive: true}); const {createServer} = await import('node:http');
   const server = createServer((q, r) => { const f = path.join(pics, path.normalize(decodeURIComponent(q.url))); if (!f.startsWith(pics) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': 'image/jpeg', 'access-control-allow-origin': '*', 'cache-control': 'max-age=600'}); fs.createReadStream(f).pipe(r); });
@@ -222,7 +247,7 @@ if (cmd === 'render') {
     const q = [...want].filter((x) => !fs.existsSync(path.join(pics, path.basename(x)))), one = (x) => new Promise((ok) => { const d = path.join(pics, path.basename(x)); fs.mkdirSync(d); spawn('ffmpeg', ['-v', 'error', '-threads', '2', '-i', at(x), '-qmin', '1', '-q:v', '2', path.join(d, '%d.jpg')], {stdio: 'inherit'}).on('close', () => { const n = fs.readdirSync(d).length; if (!n) fail(`The clip ${x} could not be unpacked.`); for (let k = 1; k <= 3; k++) fs.copyFileSync(path.join(d, `${n}.jpg`), path.join(d, `${n + k}.jpg`)); ok(); }); });
     await Promise.all([0, 1].map(async () => { for (let x; (x = q.shift());) await one(x); })); };
   const sheets = async (times, dir) => { fs.mkdirSync(dir, {recursive: true}); if (!times.length) return; const props = {plan: drawn, times, cols: 2, rows: 2}, comp = await selectComposition({...common, puppeteerInstance, inputProps: props, id: 'Sheet'});
-    await renderFrames({...common, puppeteerInstance, inputProps: props, composition: comp, frameRange: [0, Math.ceil(times.length / 4) - 1], outputDir: null, imageFormat: 'jpeg', jpegQuality: 95, concurrency: free() < 1800 ? 2 : 3, onStart: () => {}, onFrameUpdate: () => {}, muted: true, onFrameBuffer: (b, f) => fs.writeFileSync(path.join(dir, `${f}.jpg`), b)}); };
+    await renderFrames({...common, puppeteerInstance, inputProps: props, composition: comp, frameRange: [0, Math.ceil(times.length / 4) - 1], outputDir: null, imageFormat: 'jpeg', jpegQuality: 95, concurrency: tabsNow(), onStart: () => {}, onFrameUpdate: () => {}, muted: true, onFrameBuffer: (b, f) => fs.writeFileSync(path.join(dir, `${f}.jpg`), b)}); };
   const py = (...a) => new Promise((ok) => { const p = spawn(PY, [path.join(HERE, 'python/blur.py'), ...a.map(String)]); let o = '', e = ''; p.stdout.on('data', (d) => o += d); p.stderr.on('data', (d) => e += d); p.on('close', (c) => c ? fail(`Motion blur failed: ${e.slice(-400)}`) : ok(o)); });
   const lap = process.env.TIMES ? ((z) => (w) => { console.error('   ', w, Date.now() - z, 'ms'); z = Date.now(); })(Date.now()) : () => {};
   const todo = []; for (const [i, s] of scenes.entries()) {

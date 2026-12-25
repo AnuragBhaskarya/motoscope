@@ -3,13 +3,14 @@ A captured picture (a sheet) holds four moments, 2 x 2, because taking the pictu
 blur.py find <sheets> <frames> <first frame number>  -> JSON list of in-between moments to draw
 blur.py mix <scene folder> <frames> <fps> <out.mp4>  -> the finished clip
 A camera shutter stays open for part of each frame. Half a frame looks natural; still text is left untouched."""
-import json, subprocess, sys
+import json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import cv2, numpy as np
 
 SHUTTER, SLOW, FAST = .5, 3.5, 16  # how fast the picture must change (0-255) for 4 and for 8 moments, the frame itself included
 W, H = 1920, 1080
+HANDS = max(2, min(6, (os.cpu_count() or 4) // 2))
 
 class Moments:
     """Moments by number, opening each sheet once."""
@@ -37,10 +38,10 @@ else:
             for p in more: cv2.accumulate(cv2.LUT(p, light), acc)
             b = back[(acc * (4095 / (len(more) + 1))).astype(np.int32)]
         return np.ascontiguousarray(b).tobytes()
-    with ThreadPoolExecutor(2) as pool:  # two frames at once, written in order
+    with ThreadPoolExecutor(HANDS) as pool:  # several frames at once, written in order
         line = []
         for i in range(n):
             line.append(pool.submit(make, i, plain[i], [between[m] for m in todo.get(i, ())]))
-            if len(line) > 3: wr.stdin.write(line.pop(0).result())
+            if len(line) > HANDS + 1: wr.stdin.write(line.pop(0).result())
         for x in line: wr.stdin.write(x.result())
     wr.stdin.close(); sys.exit(wr.wait())

@@ -6,17 +6,19 @@ import {C, F, SMALL, inOut, mix, out, prog} from '../theme';
 import type {Template} from './index';
 
 /** Core stage scenes. `studio.mjs` works out their camera and light, so a plan only says which part, which word, and when. */
-type Part = {part: string; text: string; note?: string; at: number; side?: 'left' | 'right'};
+type Part = {part: string; text: string; note?: string; at: number; side?: 'left' | 'right'; alone?: boolean};
 
-/** One part after another: the camera goes there, the rest of the room gets darker, and a line runs from the part to its name. */
-export const Parts: Template = {on: 'stage', Front: ({parts, end}: {parts: Part[]; end: number}) => { const t = useT(), pt = useAnchor(), c = useCam(), now = parts.reduce((n, p, i) => (t >= p.at - 0.35 ? i : n), 0);
-  const a = pt(parts[Math.max(0, now - 1)].part), b = pt(parts[now].part), k = prog(t, parts[now].at - 0.35, 0.75, inOut), x = mix(a[0], b[0], k), y = mix(a[1], b[1], k), on = prog(t, parts[0].at - 0.35, 0.6, inOut) * (1 - prog(t, end - 0.35, 0.35, inOut)), r = 300 * Math.max(0.8, c.z / 1.7);
-  return <><AbsoluteFill style={{opacity: on, background: `radial-gradient(circle ${r * 2.6}px at ${x}px ${y}px, transparent 24%, rgba(5,5,6,.62) 52%, rgba(5,5,6,.84))`}} />
+/** One part after another: the camera goes there, the rest of the room gets darker, and a line runs from the part to its name.
+    A part with `alone` is lifted out of the bike instead, and everything else goes dark. */
+export const Parts: Template = {on: 'stage', Front: ({parts, end}: {parts: Part[]; end: number}) => { const t = useT(), pt = useAnchor(), c = useCam(), {rig} = usePlan(), now = parts.reduce((n, p, i) => (t >= p.at - 0.35 ? i : n), 0);
+  const a = pt(parts[Math.max(0, now - 1)].part), b = pt(parts[now].part), k = prog(t, parts[now].at - 0.35, 0.75, inOut), x = mix(a[0], b[0], k), y = mix(a[1], b[1], k), on = prog(t, parts[0].at - 0.35, 0.6, inOut) * (1 - prog(t, end - 0.35, 0.35, inOut)), r = 300 * Math.max(0.8, c.z / 1.7), lamp = 1 - mix(parts[Math.max(0, now - 1)].alone ? 1 : 0, parts[now].alone ? 1 : 0, k);
+  return <><AbsoluteFill style={{opacity: on * lamp, background: `radial-gradient(circle ${r * 2.6}px at ${x}px ${y}px, transparent 24%, rgba(5,5,6,.62) 52%, rgba(5,5,6,.84))`}} />
     {parts.map((p, i) => { const stop = Math.min(parts[i + 1]?.at ?? end, end) - 0.32; if (t < p.at - 0.05 || t > stop + 0.35) return null;
-      const q = pt(p.part), right = p.side !== 'left', gone = prog(t, stop, 0.3, inOut), ring = prog(t, p.at - 0.05, 0.5), line = prog(t, p.at + 0.05, 0.4, inOut), tx = right ? 1180 : 740, ty = 430, bend = right ? Math.max(q[0] + 60, tx - 190) : Math.min(q[0] - 60, tx + 190), L = Math.hypot(bend - q[0], ty - q[1]) + Math.abs(tx - bend), pulse = ((t - p.at) % 1.5) / 1.5;
+      const box = p.alone ? rig.parts![p.part] : null, wide = box && box[2] > 450, right = p.side !== 'left' || wide, q = box && !wide ? pt([box[0] + (right ? 0.57 : -0.57) * box[2], box[1] - 0.08 * box[3]]) : pt(p.part), // the line leaves from the edge of a lone part, so it never crosses it
+        gone = prog(t, stop, 0.3, inOut), ring = prog(t, p.at - 0.05, 0.5), line = prog(t, p.at + 0.05, 0.4, inOut), tx = wide ? q[0] + 260 : right ? 1180 : 740, ty = wide ? 400 : 430, bend = wide ? q[0] + 130 : right ? Math.max(q[0] + 60, tx - 190) : Math.min(q[0] - 60, tx + 190), L = Math.hypot(bend - q[0], ty - q[1]) + Math.abs(tx - bend), pulse = ((t - p.at) % 1.5) / 1.5;
       return <div key={i} style={{opacity: 1 - gone}}><svg width={1920} height={1080} style={{position: 'absolute'}}>
-          <circle cx={q[0]} cy={q[1]} r={mix(150, 30, ring)} fill="none" stroke={C.gold} strokeWidth={5} opacity={ring} />{t > p.at + 0.5 ? <circle cx={q[0]} cy={q[1]} r={30 + 46 * out(pulse)} fill="none" stroke={C.gold} strokeWidth={3} opacity={0.6 * (1 - pulse)} /> : null}<circle cx={q[0]} cy={q[1]} r={9 * ring} fill={C.accent} />
-          <path d={`M${q[0]} ${q[1]}L${bend} ${ty}H${tx}`} fill="none" stroke={C.gold} strokeWidth={4} strokeLinejoin="round" strokeDasharray={`${L * line} 9999`} strokeDashoffset={-32 * line} /></svg>
+          {p.alone ? null : <circle cx={q[0]} cy={q[1]} r={mix(150, 30, ring)} fill="none" stroke={C.gold} strokeWidth={5} opacity={ring} />}{t > p.at + 0.5 && !p.alone ? <circle cx={q[0]} cy={q[1]} r={30 + 46 * out(pulse)} fill="none" stroke={C.gold} strokeWidth={3} opacity={0.6 * (1 - pulse)} /> : null}<circle cx={q[0]} cy={q[1]} r={9 * ring} fill={C.accent} />
+          <path d={`M${q[0]} ${q[1]}L${bend} ${ty}H${tx}`} fill="none" stroke={C.gold} strokeWidth={4} strokeLinejoin="round" strokeDasharray={`${L * line} 9999`} strokeDashoffset={p.alone ? 0 : -32 * line} /></svg>
         <div style={{position: 'absolute', top: ty - 74, ...(right ? {left: tx + 26} : {right: 1920 - tx + 26})}}><Rise at={p.at + 0.12} size={p.text.length > 12 ? 118 : 158} step={0.018}>{p.text}</Rise>{p.note ? <div style={{marginTop: 14, marginLeft: 6, textAlign: right ? 'left' : 'right'}}><Small at={p.at + 0.4} size={34} color={C.text} style={{letterSpacing: '0.02em', opacity: 0.85}}>{p.note}</Small></div> : null}</div></div>; })}
     {parts.length > 2 ? <div style={{position: 'absolute', left: 0, right: 0, bottom: 62, display: 'flex', justifyContent: 'center', gap: 14, opacity: on}}>{parts.map((p, i) => t < parts[Math.max(0, i)].at - 0.2 ? null : <div key={i} style={{width: mix(0, i === now ? 54 : 16, prog(t, p.at - 0.2, 0.4)), height: 6, borderRadius: 4, background: i === now ? C.accent : C.dim}} />)}</div> : null}</>; }};
 

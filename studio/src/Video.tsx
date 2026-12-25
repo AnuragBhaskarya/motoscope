@@ -25,13 +25,15 @@ const Inner: React.FC<{plan: Plan; probe?: boolean}> = ({plan, probe}) => {
   const on = (s: any) => s && all[s.template]?.on === 'stage', staged = live.filter(on), next = (s: any) => S[S.indexOf(s) + 1];
   const view = (part: 'Behind' | 'Front') => staged.map((s) => { const T = all[s.template][part]; return T ? <T key={s.id} {...s.props} end={s.end} /> : null; });
   const pull = plan.scenes.filter((s) => s.template === 'Engine').reduce((n, s) => n + prog(t, s.start + 0.15, 0.7) * (1 - prog(t, s.end - 0.4, 0.4, inOut)), 0);
+  const lifts = plan.scenes.filter((s) => s.template === 'Parts').flatMap((s) => s.props.parts.map((p: any, i: number) => { const n = s.props.parts[i + 1], stop = Math.min(n?.at ?? s.end, s.end), rise = p.alone ? prog(t, p.at - 0.2, 0.7) : 0, down = 1 - prog(t, stop - 0.5, 0.45, inOut);
+      return {part: p.part, k: rise * down, dark: rise * (n?.alone ? 1 - prog(t, n.at - 0.2, 0.7) : n ? 1 - prog(t, n.at - 0.2, 0.75, inOut) : down)}; })).filter((l) => l.k > 0 || l.dark > 0); // it stays dark from one lone part to the next
   const w = plan.scenes.find((s) => s.template === 'Weight'); let drop = 0, shake = 0;
   if (w) { const h = w.props.hitAt; drop = 46 * prog(t, w.start, 0.32, inOut) * (1 - prog(t, h - 0.1, 0.12, (n) => n * n)); const d = t - h; shake = d > 0 && d < 0.6 ? Math.exp(-7 * d) * 16 * Math.sin(70 * d) : 0; }
   return <AbsoluteFill style={{background: '#070708'}}>
     {live.map((s) => { const T = all[s.template]; if (!T && s.template !== 'Footage') throw new Error(`No template "${s.template}"`);
       if (on(s)) { if (s !== staged[0]) return null; const end = staged[staged.length - 1]; // one stage, however many of its scenes are showing
         const prev = S[S.indexOf(s) - 1], n = next(end);
-        return <Layer key="stage" start={s.start} end={end.end} join={on(prev) ? undefined : s.join} next={on(n) ? undefined : n?.join}><AbsoluteFill style={{transform: `translateY(${shake}px)`}}><Stage behind={view('Behind')} front={view('Front')} drop={drop} pulled={pull} /></AbsoluteFill></Layer>; }
+        return <Layer key="stage" start={s.start} end={end.end} join={on(prev) ? undefined : s.join} next={on(n) ? undefined : n?.join}><AbsoluteFill style={{transform: `translateY(${shake}px)`}}><Stage behind={view('Behind')} front={view('Front')} drop={drop} pulled={pull} lifts={lifts} /></AbsoluteFill></Layer>; }
       return <Layer key={s.id} start={s.start} end={s.end} join={s.join} next={next(s)?.join}>{s.template === 'Footage' ? <Shots shots={s.props.shots} first={s.join} /> : <T.Front {...s.props} end={s.end} join={s.join} />}</Layer>; })}
     {plan.scenes.filter((s) => s.props.flash).map((s) => { const p = prog(t, s.start, 0.35, slam); return t >= s.start && p < 1 ? <AbsoluteFill key={s.id} style={{background: '#ffe9cf', opacity: 0.5 * (1 - p)}} /> : null; })}
     <AbsoluteFill style={{backgroundImage: `url(${grain})`, backgroundPosition: `${-((Math.floor(t * 12) * 37) % 512)}px ${-((Math.floor(t * 12) * 53) % 512)}px`, opacity: 0.035}} /><Img src={grain} style={{display: 'none'}} />

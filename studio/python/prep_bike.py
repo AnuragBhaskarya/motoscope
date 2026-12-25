@@ -37,10 +37,14 @@ rim = np.maximum(edge, halo * (1 - np.asarray(A, np.float32) / 255)) * top
 c = np.zeros((A.height, A.width, 4), np.uint8); c[..., :3] = (255, 176, 104); c[..., 3] = np.clip(rim, 0, 255)
 Image.fromarray(c, "RGBA").save(out / "rim.png")
 
-m = Image.new("L", im.size); ImageDraw.Draw(m).polygon([(x * up, y * up) for x, y in rig["engine_mask"]], fill=255)
-m = m.filter(ImageFilter.GaussianBlur(3))
-e = sharp.copy(); e.putalpha(Image.fromarray((np.asarray(m, np.float32) * np.asarray(im.getchannel("A"), np.float32) / 255).astype(np.uint8)))
-e.save(out / "engine.png")
+def part(outline, soft, file):
+    """A part on its own, so the stage can lift it out of the bike."""
+    m = Image.new("L", (im.width * 2, im.height * 2)); ImageDraw.Draw(m).polygon([(x * up * 2, y * up * 2) for x, y in outline], fill=255)
+    m = m.resize(im.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(soft)) if soft < 3 else plain(outline).filter(ImageFilter.GaussianBlur(soft))
+    e = sharp.copy(); e.putalpha(Image.fromarray((np.asarray(m, np.float32) * np.asarray(im.getchannel("A"), np.float32) / 255).astype(np.uint8))); e.save(out / file)
+def plain(outline): m = Image.new("L", im.size); ImageDraw.Draw(m).polygon([(x * up, y * up) for x, y in outline], fill=255); return m
+part(rig["engine_mask"], 3, "engine.png")
+for name, outline in rig.get("part_masks", {}).items(): part(outline, 1, f"part-{name}.png")
 
 shared = Path(__file__).parent.parent / "assets"
 if not (shared / "wall.jpg").exists():

@@ -21,7 +21,8 @@ def load(p, sr): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "
 x = load(rec, SR); small = load(rec, 16000)
 if len(x) < SR: done({"ok": False, "error": "The recording is shorter than one second."}, 1)
 import os; os.environ.setdefault("HF_HUB_OFFLINE", "1")
-model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=3, download_root=str(HERE / "models/hf/hub"))
+THREADS = max(2, min(8, (os.cpu_count() or 4) - 1))
+model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=THREADS, download_root=str(HERE / "models/hf/hub"))
 def listen(a, hint=None): return [(k.word.strip(), float(k.start), float(k.end)) for s in model.transcribe(a, word_timestamps=True, initial_prompt=hint, condition_on_previous_text=False, vad_filter=True, vad_parameters=dict(min_silence_duration_ms=400))[0] for k in s.words]
 
 n = len(x) // HOP; db = 20 * np.log10(np.sqrt((x[:n * HOP].reshape(n, HOP) ** 2).mean(1)) + 1e-7)
@@ -77,7 +78,7 @@ for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, B, False).get_opcode
         said = " ".join(h[0] for h in heard[j1:j2]); near = " ".join(A[max(0, i1 - 14):i1 + 14])
         odd.append({"at": round(heard[j1][1], 2), "until": round(heard[j2 - 1][2], 2), "heard": said, "type": "said twice" if j2 - j1 > 1 and "".join(B[j1:j2]) in near.replace(" ", "") else "not in the script"})
 if not made:  # the best model tidies stumbles away, so a simpler one listens for them
-    rough = [(w.word.strip(), float(w.start), float(w.end)) for g in WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=3, download_root=str(HERE / "models/hf/hub")).transcribe(small, word_timestamps=True, condition_on_previous_text=False)[0] for w in g.words]
+    rough = [(w.word.strip(), float(w.start), float(w.end)) for g in WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=THREADS, download_root=str(HERE / "models/hf/hub")).transcribe(small, word_timestamps=True, condition_on_previous_text=False)[0] for w in g.words]
     for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, A, [key(h[0]) for h in rough], False).get_opcodes():
         said = " ".join(h[0] for h in rough[j1:j2])
         if (j2 - j1) - (i2 - i1) >= 2 and not re.search(r"\d", said + "".join(A[i1:i2])) and not any(abs(o.get("at", -9) - rough[j1][1]) < 1.5 for o in odd): odd.append({"at": round(rough[j1][1], 2), "until": round(rough[j2 - 1][2], 2), "heard": said, "type": "extra words: a stumble or a repeated start?"})

@@ -1,6 +1,102 @@
-{"style": "0.1", "demo": true, "fps": 30, "bike": "bullet-650", "duration": 13.6, "audio": "assets/audio/mix.wav", "timing": "assets/audio/timing.json",
+{
+ "style": "0.1",
+ "demo": true,
+ "fps": 30,
+ "bike": "bullet-650",
+ "duration": 15.4,
+ "audio": "assets/audio/mix.wav",
+ "timing": "assets/audio/timing.json",
  "scenes": [
-  {"id": "dark", "template": "Suspense", "start": 0, "props": {"at": 0, "words": [{"text": "SOMETHING", "at": 0.35}, {"text": "OLD IS", "at": 0.95}, {"text": "BACK", "at": 1.7, "hot": true}], "lampAt": 2.6}},
-  {"id": "reveal", "template": "Reveal", "start": 4.2, "camera": [{"at": 4.0, "focus": "ground", "zoom": 1.2, "on": [960, 935], "dur": 0.9}], "props": {"leave": 0.3, "kicker": "ROYAL ENFIELD", "name": "BULLET", "number": "650", "at": 4.3, "nameAt": [4.3, 4.6], "sweep": [4.4]}},
-  {"id": "parts", "template": "Parts", "start": 6.4, "props": {"parts": [{"part": "headlight", "text": "HEADLIGHT", "note": "with its small hood", "at": 6.9, "side": "left"}, {"part": "tank", "text": "TANK", "note": "gold lines", "at": 8.4}, {"part": "engine", "text": "TWIN", "note": "two cylinders", "at": 9.9}, {"part": "exhaust", "text": "EXHAUST", "at": 11.4}]}}
- ]}
+  {
+   "id": "dark",
+   "template": "Suspense",
+   "start": 0,
+   "props": {
+    "at": 0,
+    "words": [
+     {
+      "text": "SOMETHING",
+      "at": 0.35
+     },
+     {
+      "text": "OLD IS",
+      "at": 0.95
+     },
+     {
+      "text": "BACK",
+      "at": 1.7,
+      "hot": true
+     }
+    ],
+    "lampAt": 2.6
+   }
+  },
+  {
+   "id": "reveal",
+   "template": "Reveal",
+   "start": 4.2,
+   "camera": [
+    {
+     "at": 4.0,
+     "focus": "ground",
+     "zoom": 1.2,
+     "on": [
+      960,
+      935
+     ],
+     "dur": 0.9
+    }
+   ],
+   "props": {
+    "leave": 0.3,
+    "kicker": "ROYAL ENFIELD",
+    "name": "BULLET",
+    "number": "650",
+    "at": 4.3,
+    "nameAt": [
+     4.3,
+     4.6
+    ],
+    "sweep": [
+     4.4
+    ]
+   }
+  },
+  {
+   "id": "parts",
+   "template": "Parts",
+   "start": 6.4,
+   "props": {
+    "parts": [
+     {
+      "part": "headlight",
+      "text": "HEADLIGHT",
+      "note": "with its small hood",
+      "at": 6.9,
+      "side": "left",
+      "alone": true
+     },
+     {
+      "part": "tank",
+      "text": "TANK",
+      "note": "gold lines",
+      "at": 8.8,
+      "alone": true
+     },
+     {
+      "part": "seat",
+      "text": "SEAT",
+      "at": 10.7
+     },
+     {
+      "part": "exhaust",
+      "text": "EXHAUST",
+      "at": 12.3,
+      "alone": true
+     }
+    ]
+   },
+   "long": "demo of the parts"
+  }
+ ]
+}

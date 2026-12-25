@@ -4,8 +4,10 @@ node_modules/
 studio/.cache/
 studio/.speech/
 studio/models/
+setup/log/
 *.egg-info/
-# media: fetched again by library id, or kept by the user
+.DS_Store
+# No media in git. setup/media.py fetches clips and pictures again from their sources and makes the layers. A recording is kept by its owner.
 videos/*/out/
 videos/*/assets/clips/
 videos/*/assets/pictures/
@@ -15,3 +17,5 @@ videos/*/bikes/*/
 videos/*/review/frames/
 videos/*/review/stills/
 videos/*/review/*.jpg
+videos/setup-test/
+setup/tmp*/
