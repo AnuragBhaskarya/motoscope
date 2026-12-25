@@ -36,7 +36,7 @@ export const Stage: React.FC<{behind: React.ReactNode; front: React.ReactNode; d
     <div style={{position: 'absolute', left: mid - 900, top: ground - 130, width: 1800, height: 300, opacity: L.room, background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(240,235,225,.32), transparent 70%)'}} />
     <div style={{...box, transform: `translate(${c.x}px,${ground + (rig.points.ground[1] + drop) * c.z - 4}px) scale(${c.z},${-c.z})`, opacity: 0.16 * L.bike, WebkitMaskImage: 'linear-gradient(transparent 55%, black)'}}><Img src={staticFile(`bikes/${id}/bike.png`)} style={full} /></div>
     <div style={{position: 'absolute', left: rig.points.rear_axle[0] * c.z + c.x - 190 * c.z, top: ground - 17 * c.z, width: (rig.points.front_axle[0] - rig.points.rear_axle[0] + 380) * c.z, height: 34 * c.z, opacity: 0.95 - Math.min(0.6, drop / 60), background: 'radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 72%)'}} />
-    <div style={box}>
+    <div style={box} data-bike={id}>
       <Img src={staticFile(`bikes/${id}/rim.png`)} style={{position: 'absolute', left: -30, top: -30, width: w + 60, height: h + 60, opacity: L.rim}} />
       <Img src={staticFile(`bikes/${id}/bike.png`)} style={{...full, filter: `brightness(${L.bike * (1 - 0.68 * pulled)}) saturate(${1 - 0.35 * L.cool})`}} />
       <Img src={staticFile(`bikes/${id}/rim.png`)} style={{position: 'absolute', left: -30, top: -30, width: w + 60, height: h + 60, opacity: L.rim * 0.7 * (1 - pulled)}} />

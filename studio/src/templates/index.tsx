@@ -4,6 +4,7 @@ import {Label, Rise, Roll, Small} from '../text';
 import {C, F, SMALL, inOut, mix, prog, slam} from '../theme';
 import {Bars, Curve, Versus, YearCount} from './data';
 import {CountryMap, DotColumns} from './map';
+import {Parts, Suspense} from './stage';
 import {Balance, BigBehind, Duel, Garage, Launch, Lowest, PhotoDepth, Race, Rings, Split} from './motion';
 
 export type Template = {on: 'stage' | 'footage'; Behind?: React.FC<any>; Front?: React.FC<any>};
@@ -87,4 +88,4 @@ const Price: Template = {on: 'stage',
       <At x={1140} y={620}><Label at={extraAt} size={84}>{extra}</Label></At>
       <At x={1166} y={736}><Small at={valueAt + 1.2} size={SMALL}>{small}</Small></At></div>; }};
 
-export const templates: Record<string, Template> = {Reveal, Engine, HonestPart, Measure, Weight, Price, YearCount, Curve, Bars, Versus, CountryMap, DotColumns, BigBehind, Duel, Split, Race, Balance, PhotoDepth, Garage, Rings, Launch, Lowest};
+export const templates: Record<string, Template> = {Reveal, Engine, HonestPart, Measure, Weight, Price, YearCount, Curve, Bars, Versus, CountryMap, DotColumns, BigBehind, Duel, Split, Race, Balance, PhotoDepth, Garage, Rings, Launch, Lowest, Parts, Suspense};

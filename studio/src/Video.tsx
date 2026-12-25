@@ -14,7 +14,8 @@ const Probe: React.FC = () => { const f = useCurrentFrame();
   useLayoutEffect(() => { const boxes = [...document.querySelectorAll<HTMLElement>('[data-text],[data-says]')].map((el) => {
       let o = 1, clip = {l: -1e4, t: -1e4, r: 1e4, b: 1e4}; for (let n: HTMLElement | null = el; n; n = n.parentElement) { const st = getComputedStyle(n); o *= Number(st.opacity); if (n !== el && st.overflow === 'hidden' && n.offsetWidth < 1900) { const c = n.getBoundingClientRect(); clip = {l: c.left, t: c.top, r: c.right, b: c.bottom}; } }
       const r = el.getBoundingClientRect(), k = r.height / (el.offsetHeight || 1); return {text: el.dataset.text ?? '', says: el.dataset.says, x: r.left, y: r.top, w: r.width, h: r.height, size: parseFloat(getComputedStyle(el).fontSize) * k, o, hidden: r.right < clip.l + 2 || r.left > clip.r - 2 || r.left < clip.l - r.width * 0.1, off: r.right < 8 || r.left > 1912 || r.bottom < 8 || r.top > 1072}; });
-    console.log('PROBE' + JSON.stringify({f, boxes})); }, [f]); return null; };
+    const bike = [...document.querySelectorAll<HTMLElement>('[data-bike]')].map((el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.6]; })[0];
+    console.log('PROBE' + JSON.stringify({f, boxes, bike})); }, [f]); return null; };
 
 const Inner: React.FC<{plan: Plan; probe?: boolean}> = ({plan, probe}) => {
   const t = useT(), all = {...templates, ...custom};

@@ -84,7 +84,10 @@ def m_map(s, p): put("rise", p["landAt"] - .05, 1.3); put("hit", p["numberAt"], 
 def m_dots(s, p): put("whoosh", p["at"] + .3, 1.1, .4); count(p["at"] + .5, .9, 26, 1); put("hit", p["titleAt"][0], .7); put("boom", p["titleAt"][1], 1.1); count(p["firstAt"], .5, 10, 1); put("thump", p["firstAt"] + .5, .8, -.3); count(p["fillAt"], .8, 14, 1); put("rise", p["rideAt"] + 1.4, 1); put("glint", p["rideAt"] + 1.5, 1.3)
 def m_launch(s, p): [put("hit", w["at"], .8) for w in p["words"]]; put("rise", p["goAt"] + .1, 1); put("whoosh", p["goAt"] + .35, 2, .5, .8); put("boom", p["nameAt"], 1.1)
 def m_lowest(s, p): put("soft", p["smallAt"]); put("hit", p["textAt"], 1); [put("soft", p["rowsAt"] + .15 + .1 * i, .7, .2, 1 + .1 * i) for i in range(len(p["rows"]))]
-MOMENTS = dict(BigBehind=m_big, Duel=m_duel, Split=m_split, Race=m_race, PhotoDepth=m_photo, Balance=m_balance, Garage=m_garage, Rings=m_rings, CountryMap=m_map, DotColumns=m_dots, Launch=m_launch, Lowest=m_lowest, YearWindow=m_year, YearCount=m_count, Footage=m_shots, Reveal=m_reveal, Engine=m_engine, HonestPart=m_honest, Measure=m_measure, Weight=m_weight, Price=m_price, Curve=m_curve, Bars=m_bars, Versus=m_versus, Verdict=m_verdict, Tally=m_tally)
+def m_parts(s, p): [(put("soft", x["at"] - .2, .9, .3 * (-1) ** i), put("tick", x["at"], 2.4, 0, .7), put("thump", x["at"] + .15, .75, .15, 1 + .08 * i)) for i, x in enumerate(p["parts"])]
+def m_suspense(s, p):
+    [put("boom" if w.get("hot") else "hit", w["at"], .8 if w.get("hot") else .55, 0, .85) for w in p["words"]]; [put("tick", p["lampAt"] + d, 2.6, .3, .5) for d in (0, .14, .3)]; put("glint", p["lampAt"] + .3, 1.2); put("rise", s["end"], 1.4)
+MOMENTS = dict(Parts=m_parts, Suspense=m_suspense, BigBehind=m_big, Duel=m_duel, Split=m_split, Race=m_race, PhotoDepth=m_photo, Balance=m_balance, Garage=m_garage, Rings=m_rings, CountryMap=m_map, DotColumns=m_dots, Launch=m_launch, Lowest=m_lowest, YearWindow=m_year, YearCount=m_count, Footage=m_shots, Reveal=m_reveal, Engine=m_engine, HonestPart=m_honest, Measure=m_measure, Weight=m_weight, Price=m_price, Curve=m_curve, Bars=m_bars, Versus=m_versus, Verdict=m_verdict, Tally=m_tally)
 for i, s in enumerate(plan["scenes"]):
     own = s.get("sounds")
     if own == "none": continue
@@ -95,7 +98,7 @@ for i, s in enumerate(plan["scenes"]):
 t = T(1.7); room = [band(noise(len(t)), 250, 5200) * np.exp(-t * 3.6) * np.minimum(1, t * 60) for _ in "lr"]; fx = dry + np.stack([fold(wet[:, c], room[c] / np.sqrt((room[c] ** 2).sum())) for c in (0, 1)], 1) * .9
 
 # ---------- how full the music is in each scene: 0 almost nothing, 3 everything ----------
-ENERGY = dict(HonestPart=0, Measure=1, Weight=1, Versus=1, YearWindow=1, YearCount=1, Curve=1, Engine=2, Footage=2, Bars=2, Price=3, Reveal=3, Verdict=3, Tally=3)
+ENERGY = dict(Suspense=0, Parts=1, HonestPart=0, Measure=1, Weight=1, Versus=1, YearWindow=1, YearCount=1, Curve=1, Engine=2, Footage=2, Bars=2, Price=3, Reveal=3, Verdict=3, Tally=3)
 t = np.arange(N) / SR; energy = np.zeros(N)
 for s in plan["scenes"]: energy[int(s["start"] * SR):int(s["end"] * SR)] = s.get("energy", ENERGY.get(s["template"], 2))
 w = int(.5 * SR); c = np.cumsum(np.r_[np.full(w, energy[0]), energy, np.full(w, energy[-1])]); energy = ((c[2 * w:] - c[:-2 * w]) / (2 * w))[:N]
@@ -136,5 +139,5 @@ m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp), "-af", "loudnorm=I
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"volume={-14 - float(m['input_i']):.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=60", "-ar", str(SR), str(audio / "mix.wav")], check=True); tmp.unlink()
 ear = lambda x: band(x, 300, 4000); on = lvl > .04; db = lambda a: 20 * np.log10(np.sqrt((a[on] ** 2).mean()) + 1e-9); gap = db(ear(voice)) - db(ear(under.mean(1)))
 if gap < 9: warn.append(f"The voice is only {gap:.0f} dB above music and effects. It should be at least 9.")
-report.sort(key=lambda x: x["at"]); o = {"ok": True, "file": str(audio / "mix.wav"), "voice_above_the_rest_dB": round(gap, 1), "music": info, "sounds": len(report), "warnings": warn}
+report.sort(key=lambda x: x["at"]); o = {"ok": True, "file": str(audio / "mix.wav"), "voice_above_the_rest_dB": round(gap, 1) if np.isfinite(gap) else None, "music": info, "sounds": len(report), "warnings": warn}
 (video / "review/sound.json").write_text(json.dumps({**o, "list": report}, indent=1)); print(json.dumps(o, indent=1))

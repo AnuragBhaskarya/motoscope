@@ -1,0 +1,216 @@
+{
+ "bike": "Bullet 650, W800, T100",
+ "year": 2027,
+ "market": "US",
+ "checked": "2026-12-25",
+ "sources": {
+  "mc": "https://www.motorcycle.com/specs/royal-enfield/standard/2027/bullet/650/detail.html",
+  "rider": "https://ridermagazine.com/2026-royal-enfield-bullet-650-preview/",
+  "um": "https://ultimatemotorcycling.com/2025/11/07/2026-royal-enfield-bullet-650-first-look-10-fast-facts/",
+  "kawasaki": "https://www.kawasaki.com/en-us/motorcycle/w/retro-classic/w800/2027-w800-abs",
+  "revzilla": "https://www.revzilla.com/common-tread/triumph-updates-2026-bonneville-range-with-new-tech",
+  "mc_t100": "https://www.motorcycle.com/specs/triumph/standard/2026/bonneville-t100/base/detail.html",
+  "re_history": "https://www.autocarpro.in/analysis-sales/royal-enfield-clocks-a-million-domestic-market-sales-for-the-first-time-in-a-fiscal-year-131817",
+  "re_2026": "https://www.autocarpro.in/news/eicher-motors-reports-record-fy26-profit-q4-pat-up-12-percent-132749",
+  "um_t100": "https://ultimatemotorcycling.com/2026/10/31/2026-triumph-bonneville-t100-review-14-retro-sport-fast-facts/",
+  "made_in_madras": "https://www.royalenfield.com/in/en/made-in-madras/",
+  "rider_t100": "https://ridermagazine.com/2026/02/18/2026-triumph-bonnevilles-review-t100-t120-scrambler-900-bobber-and-speedmaster/"
+ },
+ "facts": {
+  "price": {
+   "value": [
+    7799,
+    10999,
+    11495
+   ],
+   "unit": "USD",
+   "sources": [
+    "mc",
+    "kawasaki",
+    "revzilla"
+   ],
+   "note": "MSRP. Bullet 650 2027, W800 ABS 2027, T100 2026"
+  },
+  "torque": {
+   "value": [
+    39,
+    46.5,
+    59
+   ],
+   "unit": "lb-ft",
+   "sources": [
+    "um",
+    "rider",
+    "kawasaki",
+    "um_t100"
+   ],
+   "note": "Bullet 38.6 rounded"
+  },
+  "weight": {
+   "value": [
+    536,
+    498
+   ],
+   "unit": "lb",
+   "sources": [
+    "um",
+    "rider",
+    "mc",
+    "kawasaki"
+   ],
+   "note": "Curb weight. W800 498.3 rounded"
+  },
+  "weight_gap": {
+   "value": 38,
+   "unit": "lb",
+   "sources": [
+    "mc",
+    "kawasaki"
+   ],
+   "note": "536 - 498.3 = 37.7"
+  },
+  "price_gap": {
+   "value": 3200,
+   "unit": "USD",
+   "sources": [
+    "mc",
+    "kawasaki"
+   ],
+   "note": "10,999 - 7,799"
+  },
+  "years": {
+   "value": [
+    2026,
+    2027
+   ],
+   "unit": "model years",
+   "sources": [
+    "mc",
+    "kawasaki",
+    "mc_t100"
+   ]
+  },
+  "displacement": {
+   "value": 648,
+   "unit": "cc",
+   "sources": [
+    "um",
+    "rider",
+    "mc"
+   ]
+  },
+  "power": {
+   "value": 46,
+   "unit": "hp",
+   "sources": [
+    "um",
+    "rider",
+    "mc"
+   ]
+  },
+  "seat_height": {
+   "value": 31.5,
+   "unit": "in",
+   "sources": [
+    "um",
+    "rider",
+    "mc"
+   ]
+  },
+  "warranty": {
+   "value": 3,
+   "unit": "years",
+   "sources": [
+    "mc"
+   ]
+  },
+  "name_debut": {
+   "value": 1932,
+   "unit": "year",
+   "sources": [
+    "rider"
+   ]
+  },
+  "model_year": {
+   "value": 2027,
+   "unit": "year",
+   "sources": [
+    "mc"
+   ]
+  },
+  "sales": {
+   "value": [
+    [
+     2022,
+     521243
+    ],
+    [
+     2023,
+     734840
+    ],
+    [
+     2024,
+     834795
+    ],
+    [
+     2025,
+     902757
+    ],
+    [
+     2026,
+     1107343
+    ]
+   ],
+   "unit": "motorcycles sold in India in a fiscal year (April to March, named by the year it ends)",
+   "sources": [
+    "re_history",
+    "re_2026"
+   ],
+   "note": "Domestic sales only, exports left out"
+  },
+  "sales_said": {
+   "value": 1.1,
+   "unit": "million motorcycles",
+   "sources": [
+    "re_2026"
+   ],
+   "note": "1,107,343 in the fiscal year April 2025 to March 2026"
+  },
+  "dot": {
+   "value": 1000,
+   "unit": "motorcycles for one dot on the map and in the graph",
+   "sources": [
+    "re_2026"
+   ],
+   "note": "our own scale: 1,107,343 / 1,000 = 1,107 dots"
+  },
+  "t100_torque": {
+   "value": 59,
+   "unit": "lb-ft",
+   "sources": [
+    "um_t100"
+   ]
+  },
+  "t100_price": {
+   "value": 11495,
+   "unit": "USD",
+   "sources": [
+    "revzilla"
+   ]
+  },
+  "w800_price": {
+   "value": 10999,
+   "unit": "USD",
+   "sources": [
+    "kawasaki"
+   ]
+  },
+  "bullet_price": {
+   "value": 7799,
+   "unit": "USD",
+   "sources": [
+    "mc"
+   ]
+  }
+ }
+}

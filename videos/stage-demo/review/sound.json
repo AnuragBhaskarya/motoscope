@@ -1,0 +1,129 @@
+{
+ "ok": true,
+ "file": "/home/anurag/coding/Video Tools/Motoscopeyt/videos/stage-demo/assets/audio/mix.wav",
+ "voice_above_the_rest_dB": null,
+ "music": {
+  "file": "stand-in, made here",
+  "beats_a_minute": 112,
+  "lands_on": 4.3
+ },
+ "sounds": 23,
+ "warnings": [],
+ "list": [
+  {
+   "at": 0.37,
+   "sound": "hit",
+   "from": "made here"
+  },
+  {
+   "at": 0.97,
+   "sound": "hit",
+   "from": "made here"
+  },
+  {
+   "at": 1.7,
+   "sound": "boom",
+   "from": "made here"
+  },
+  {
+   "at": 2.6,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 2.74,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 2.9,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 2.9,
+   "sound": "glint",
+   "from": "made here"
+  },
+  {
+   "at": 4.2,
+   "sound": "rise",
+   "from": "made here"
+  },
+  {
+   "at": 4.3,
+   "sound": "boom",
+   "from": "made here"
+  },
+  {
+   "at": 4.6,
+   "sound": "thump",
+   "from": "made here"
+  },
+  {
+   "at": 4.65,
+   "sound": "glint",
+   "from": "made here"
+  },
+  {
+   "at": 6.7,
+   "sound": "soft",
+   "from": "made here"
+  },
+  {
+   "at": 6.9,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 7.05,
+   "sound": "thump",
+   "from": "made here"
+  },
+  {
+   "at": 8.2,
+   "sound": "soft",
+   "from": "made here"
+  },
+  {
+   "at": 8.4,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 8.55,
+   "sound": "thump",
+   "from": "made here"
+  },
+  {
+   "at": 9.7,
+   "sound": "soft",
+   "from": "made here"
+  },
+  {
+   "at": 9.9,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 10.05,
+   "sound": "thump",
+   "from": "made here"
+  },
+  {
+   "at": 11.2,
+   "sound": "soft",
+   "from": "made here"
+  },
+  {
+   "at": 11.4,
+   "sound": "tick",
+   "from": "made here"
+  },
+  {
+   "at": 11.55,
+   "sound": "thump",
+   "from": "made here"
+  }
+ ]
+}

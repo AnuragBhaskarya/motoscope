@@ -61,3 +61,7 @@ A check is better than a note, so add one wherever a computer can see the proble
 | A render took many times longer | footage rebuild, speech and sound ran beside it and memory ran out | while a render runs, do only light work such as writing | |
 | New clip had "unknown source" | it was not approved in clipfinder | look at the check image, then `approve` | `plan` |
 | India was missing from one frame, but not the next time | the picture was taken before the canvas had finished drawing | canvases are drawn without the graphics card and read back once | by eye |
+| Rendering was very slow | taking a picture of the page costs about 90 ms even when it is empty, and opening video inside the browser far more | four moments in each picture, clips unpacked beforehand, putting together while drawing | |
+| Dark greys were slightly green | ffmpeg's fast colour conversion rounds red and blue down | `accurate_rnd+full_chroma_int` in `blur.py` | grey 9 must come back as 9, 9, 9 |
+| Cheaper blur damaged letters | steps between two moments were guessed from movement | every moment in the blur is really drawn | comparison with 16 real moments |
+| `sound` failed on a video without a voice | loudness of silence is not a number, and JSON cannot hold that | the value is left empty | |

@@ -157,6 +157,7 @@
    }
   }
  },
+ "audio": "assets/audio/mix.wav",
  "rig": {
   "id": "bullet-650",
   "wheelbase_in": 58.1,

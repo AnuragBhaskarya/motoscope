@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Img, OffthreadVideo, Sequence, staticFile, useVideoConfig} from 'remotion';
-import {useT} from './context';
+import {usePlan, useT} from './context';
 import {Layer, type Join} from './joins';
 import {Label, Small} from './text';
 import {C, SMALL, inOut, mix, prog} from './theme';
@@ -8,9 +8,14 @@ import {C, SMALL, inOut, mix, prog} from './theme';
 /** `studio.mjs` works out `show` and rebuilds the clip so it starts exactly there. */
 export type Shot = {src: string; at: number; until: number; show: number; join?: Join; zoom?: [number, number]; origin?: string; label?: string; labelAt?: number; credit?: string; dark?: number; size?: number};
 
+/** `render` unpacks clips into pictures first (`plan.frames` says where), because opening a video inside the browser is the slowest part of a frame. */
+const Clip: React.FC<{shot: Shot; style: React.CSSProperties}> = ({shot: s, style}) => { const {fps} = useVideoConfig(), {frames} = usePlan(), t = useT();
+  if (frames) return <Img src={`${frames}/${s.src.split('/').pop()}/${Math.max(0, Math.floor((t - s.show) * fps + 0.01)) + 1}.jpg`} style={style} />;
+  return <Sequence from={Math.round(s.show * fps)} layout="none"><OffthreadVideo muted src={staticFile(s.src)} style={style} /></Sequence>; };
+
 /** Real footage or a photo, always moving, with an optional label that sums up the line. */
 const View: React.FC<{shot: Shot; carried?: boolean}> = ({shot: s, carried}) => {
-  const {fps} = useVideoConfig(), t = useT();
+  const t = useT();
   const k = (t - s.show) / (s.until - s.show), z = mix(...(s.zoom ?? [1.03, 1.09]), k) * (carried ? 1 + 0.13 * prog(t, s.show, 1.0) : 1), wipe = s.join?.type === 'wipe', e = prog(t, s.at, 0.42, inOut);
   const fill: React.CSSProperties = {width: '100%', height: '100%', objectFit: 'cover'};
   const clip = wipe ? `polygon(0 0, ${e * 125}% 0, ${e * 125 - 18}% 100%, 0 100%)` : undefined;
@@ -18,7 +23,7 @@ const View: React.FC<{shot: Shot; carried?: boolean}> = ({shot: s, carried}) => 
     <AbsoluteFill style={{clipPath: clip, overflow: 'hidden', background: '#000'}}>
       <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: s.origin ?? '50% 50%'}}>
         {/\.(jpg|png)$/.test(s.src) ? <Img src={staticFile(s.src)} style={fill} /> :
-          <Sequence from={Math.round(s.show * fps)} layout="none"><OffthreadVideo muted src={staticFile(s.src)} style={fill} /></Sequence>}
+          <Clip shot={s} style={fill} />}
       </AbsoluteFill>
       <AbsoluteFill style={{background: `rgba(7,7,8,${s.dark ?? 0})`}} />
       <AbsoluteFill style={{background: 'linear-gradient(transparent 58%, rgba(0,0,0,.72))'}} />

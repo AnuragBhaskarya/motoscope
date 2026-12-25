@@ -11,8 +11,13 @@ It turns `videos/<name>/plan.json` into a video. Work in this order. Every comma
 | `stills <name> 3.5 8 12` | a few moments as pictures. **Look at them** |
 | `joins <name>` | every frame around each change of picture, small, with its movement measured. Add times to check only those; any moment works. **Look at `review/joins.jpg`** |
 | `check <name>` | storyboard, plus a search for small, clipped, colliding or too-short text. **Look at the storyboard** |
+| `approved <name>` | compares every scene with the look the user approved. Run it after changing the studio |
 | `sound <name>` | music and sound effects under the voice. `render` does this by itself |
-| `render <name>` | the video, with motion blur on fast frames; scenes that did not change are reused. `draft` leaves the blur out, `only:<scene id>` makes one scene |
+| `render <name>` | the video, with motion blur on fast frames; scenes that did not change are reused. `draft` leaves the blur out, `only:<id>,<id>` makes some scenes, for example a finished chapter |
+
+`plan` compares the video with earlier ones in `videos/history.json`. `"may_repeat": "reason"` in the plan allows a repeat, and `"demo": true` keeps a test out of the history.
+
+`check` also says where the eye goes: read `eye.look_at` and look at `review/eye.jpg`.
 
 Then run `.venv/bin/python studio/python/watch.py videos/<name>/out/video.mp4`, and look at frames from the video itself.
 
@@ -57,7 +62,7 @@ Every template makes its own sounds, at the right moments and never twice exactl
   rival waiting at the side, and do not let a title give the answer away. Until the word comes, show something that raises the question.
   `check` compares the first moment of every text with the first time it is said, and allows 0.4 s. In your own scene, put
   `data-says="Kawasaki"` on a picture so it is checked too.
-- **No scene over 7.5 s**, and most between 2 and 5 s. `plan` refuses longer ones. `"long": "reason"` allows an exception.
+- **No scene over 7.5 s**, and most between 2 and 5 s (3 to 6 in a long video). `plan` refuses longer ones. `"long": "reason"` allows an exception.
 - **The first 3 seconds** need real movement, the bike, and the first number or claim. Never open on an empty or waiting screen.
 - **The faster something moves, the smaller it must be.** Large type and pictures move slowly. Only small things may race.
 
@@ -85,6 +90,8 @@ Approve each new clip in clipfinder, or its source stays unknown.
 |---|---|---|
 | `Footage` | `shots`: `src, at`, and optional `from, rate, still, join, zoom, origin, label, labelAt, credit` | the first shot starts with the scene; each lasts until the next |
 | `Reveal` | `kicker, name, number, at, nameAt` | name stands behind the bike, so keep the bike low. `"leave": 0.3` when another stage scene follows |
+| `Suspense` | `at, words` (`text, at`, and `hot` for the orange one), `lampAt` | the bike in the dark, a question, then the headlight wakes. The next scene answers it. Camera and light are automatic |
+| `Parts` | `parts`: `part, text, at`, optional `note, side, zoom` | goes from part to part, lights it and names it. `part` is a point of the bike rig. Camera and light are automatic. About 1.5 s each |
 | `Engine` | `title, figures` (`value, label, at`) | keep the engine left of x=700. The moving pistons are for a twin |
 | `HonestPart` | `words` (three) | bike to the right |
 | `Measure` | `label, value, unit, valueAt, to` | uses the bike's real scale. Inches only for now |
@@ -94,7 +101,6 @@ Approve each new clip in clipfinder, or its source stays unknown.
 | `Curve` | `title, sub, points, stops, marks, drop, credit, shots` | change over time, 4 points or more. The bike rides the line. `stops` say which point is reached on which word. `marks` print a value; `"align": "side"` for the last one |
 | `Bars` | `rows, sets, gap, credit, shots` | 2-3 bikes. A second set turns the same bars into another measure. `gap` shows a difference |
 | `Versus` | `bikes, names, values, unit, valueAt, gap, shots` | two bikes at true scale on a balance. List both in the plan's `bikes` |
-
 | `BigBehind` | `text` or `value, prefix`, `at, size, x, y, small` | one huge word or price rises behind the bike |
 | `Duel` | `rival, says, name, own, price, gap, gapAt, rivalAt` | the difference lands first, then the rival rolls in on its name. Our bike at x=505 |
 | `Split` | `sides` (two: `small, text, at`), `shots` (one plain, two with `"side": 0` and `1`) | two sides of a question. Give every shot an `until` |
@@ -107,6 +113,52 @@ Approve each new clip in clipfinder, or its source stays unknown.
 | `DotColumns` | `points, per, title, titleAt, firstAt, fillAt, rideAt, credit` | right after `CountryMap`: its dots become the graph. `per` is what one dot stands for, the same as on the map |
 | `Launch` | `bike, says, words, goAt, name, nameAt` | acceleration; the bike leaves the picture |
 | `Lowest` | `small, text, textAt, rows, rowsAt, note, shots` | an ending that sums up prices named before |
+
+### Where things sit, for the line the eye follows
+
+The screen is 1920x1080. On the stage, the camera's `on` puts the bike where you want it.
+
+| Scene | Eye starts | Eye ends |
+|---|---|---|
+| `Suspense` | words, top left | headlight, right of the middle |
+| `Reveal` | name, top left | number, top right, with the bike under it |
+| `Parts` | the part, about x 680 (or 1240 with `side: left`) | its name, on the other side |
+| `Engine` | engine, left | figures, right, from x 1176 |
+| `Price` | bike, left | the tag, right, from x 1080 |
+| `BigBehind` | wherever `x`, `y` say | the same place |
+| `Duel` | our price, left | the rival, right |
+| `Split` | left half | right half |
+| `Balance` | title, top left; our bike, left | second bike, right |
+| `Race`, `Bars` | title, top left | end of the last bar, right |
+| `Curve` | first point, left | last point, right |
+| `CountryMap` | globe, middle | country name, left, with the country beside it |
+| `DotColumns` | title, top left | last column, right |
+| `YearCount`, `Rings`, `Garage` | middle | middle |
+| `Lowest` | words, top left | rows under them |
+
+### How long, and which one
+
+- Shortest that worked: `Reveal` 1.3 s, `Rings` and `YearCount` 2.1, `Garage`, `Measure` and `Lowest` 2.5, `Launch` and `BigBehind` 3.4, `Suspense` 4,
+  `Engine`, `Split` and `Duel` 4.1, `DotColumns` 4.4, `CountryMap` and `Race` 5.7, `Balance` 5.9. `PhotoDepth` with two numbers took 7.
+- One weight: `Weight`. Two, each named in turn: `Balance`. Two, both known already: `Versus`.
+- One price: `BigBehind` (loud) or `Price` (a tag beside the bike). The difference between two: `Duel`.
+- `Reveal`: `number` is the orange part of the name. `Price`: `extra` is a second line on the tag's side, `small` the fine print.
+  `PhotoDepth`: `layer` is the bike cut out of the same photo, `steps` the numbers in order (`value, prefix, unit, at`).
+- A number we worked out (a gap, a rounded value, what one dot stands for) needs its own entry in `facts.json`, with the sum in `note`.
+- Our own bike is never a spoiler. A rival is, until it is named. When its name is the last word of a line, show only a shape or a light before it
+  and suggest a `[pause]` after it.
+
+### Handing over
+
+These work today:
+
+- **Stage to stage:** no join. The camera carries the same bike on, so end near the point the next scene looks at.
+- **`through` at a point:** `origin` flies into a wheel, a lamp or a number, and the next picture opens from there. This is the usual way between unlike scenes.
+- **The same place:** the last thing on screen and the first new thing share a spot.
+- **`CountryMap` to `DotColumns`:** the dots themselves travel.
+
+A shape that turns into another shape (a lamp into a ring, a trail into a line) is **not** built in. To have it, make both parts one scene in the video's
+`scenes/index.tsx`, or build one scene that begins with the shape the last one ended on, at the same place and size.
 
 ### Showing data
 

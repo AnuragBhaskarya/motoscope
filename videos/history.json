@@ -1,0 +1,22 @@
+[
+ {
+  "name": "bullet-650-value",
+  "opening": "Footage > Reveal > BigBehind",
+  "ending": "Lowest > Reveal",
+  "signature": [
+   "Duel",
+   "Split",
+   "Race",
+   "Balance",
+   "Garage",
+   "Rings",
+   "YearCount",
+   "CountryMap",
+   "DotColumns",
+   "Launch",
+   "Lowest"
+  ],
+  "seconds": 71.6,
+  "date": "2026-12-25"
+ }
+]

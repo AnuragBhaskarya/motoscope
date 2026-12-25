@@ -1,0 +1,300 @@
+{
+ "fps": 30,
+ "duration": 13.6,
+ "bikes": {
+  "bullet-650": {
+   "id": "bullet-650",
+   "wheelbase_in": 58.1,
+   "size": [
+    933.48,
+    551.07
+   ],
+   "points": {
+    "rear_axle": [
+     198.28,
+     419.74
+    ],
+    "front_axle": [
+     798.28,
+     419.74
+    ],
+    "ground": [
+     498.28,
+     547.21
+    ],
+    "seat": [
+     363.73,
+     230.47
+    ],
+    "tank": [
+     566.52,
+     196.35
+    ],
+    "engine": [
+     518.24,
+     370.17
+    ],
+    "headlight": [
+     730.69,
+     160.94
+    ],
+    "bars": [
+     582.62,
+     103
+    ],
+    "exhaust": [
+     186.7,
+     431.33
+    ],
+    "tail": [
+     48.28,
+     276.82
+    ],
+    "side_panel": [
+     366.95,
+     331.55
+    ]
+   }
+  }
+ },
+ "audio": "assets/audio/mix.wav",
+ "rig": {
+  "id": "bullet-650",
+  "wheelbase_in": 58.1,
+  "size": [
+   933.48,
+   551.07
+  ],
+  "points": {
+   "rear_axle": [
+    198.28,
+    419.74
+   ],
+   "front_axle": [
+    798.28,
+    419.74
+   ],
+   "ground": [
+    498.28,
+    547.21
+   ],
+   "seat": [
+    363.73,
+    230.47
+   ],
+   "tank": [
+    566.52,
+    196.35
+   ],
+   "engine": [
+    518.24,
+    370.17
+   ],
+   "headlight": [
+    730.69,
+    160.94
+   ],
+   "bars": [
+    582.62,
+    103
+   ],
+   "exhaust": [
+    186.7,
+    431.33
+   ],
+   "tail": [
+    48.28,
+    276.82
+   ],
+   "side_panel": [
+    366.95,
+    331.55
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "dark",
+   "template": "Suspense",
+   "start": 0,
+   "props": {
+    "at": 0,
+    "words": [
+     {
+      "text": "SOMETHING",
+      "at": 0.36666666666666664
+     },
+     {
+      "text": "OLD IS",
+      "at": 0.9666666666666667
+     },
+     {
+      "text": "BACK",
+      "at": 1.7,
+      "hot": true
+     }
+    ],
+    "lampAt": 2.6,
+    "light": [
+     {
+      "at": -0.1,
+      "bike": 0.05,
+      "room": 0.1,
+      "rim": 1,
+      "dur": 0
+     },
+     {
+      "at": 2.6,
+      "bike": 0.2,
+      "room": 0.2,
+      "rim": 1,
+      "dur": 0.4
+     }
+    ]
+   },
+   "end": 4.2,
+   "show": 0,
+   "camera": [
+    {
+     "focus": "ground",
+     "zoom": 1,
+     "on": [
+      1300,
+      950
+     ],
+     "push": 0.018,
+     "at": -0.1,
+     "dur": 0
+    }
+   ]
+  },
+  {
+   "id": "reveal",
+   "template": "Reveal",
+   "start": 4.2,
+   "camera": [
+    {
+     "at": 4,
+     "focus": "ground",
+     "zoom": 1.2,
+     "on": [
+      960,
+      935
+     ],
+     "dur": 0.9
+    }
+   ],
+   "props": {
+    "leave": 0.3,
+    "kicker": "ROYAL ENFIELD",
+    "name": "BULLET",
+    "number": "650",
+    "at": 4.3,
+    "nameAt": [
+     4.3,
+     4.6
+    ],
+    "sweep": [
+     4.4
+    ],
+    "light": [
+     {
+      "at": 4.166666666666667,
+      "bike": 1,
+      "room": 1,
+      "rim": 0.3,
+      "dur": 0.35
+     }
+    ]
+   },
+   "end": 6.4,
+   "show": 4.2
+  },
+  {
+   "id": "parts",
+   "template": "Parts",
+   "start": 6.4,
+   "props": {
+    "parts": [
+     {
+      "part": "headlight",
+      "text": "HEADLIGHT",
+      "note": "with its small hood",
+      "at": 6.9,
+      "side": "left"
+     },
+     {
+      "part": "tank",
+      "text": "TANK",
+      "note": "gold lines",
+      "at": 8.4
+     },
+     {
+      "part": "engine",
+      "text": "TWIN",
+      "note": "two cylinders",
+      "at": 9.9
+     },
+     {
+      "part": "exhaust",
+      "text": "EXHAUST",
+      "at": 11.4
+     }
+    ],
+    "light": [
+     {
+      "at": 6.3,
+      "bike": 1,
+      "room": 0.85,
+      "rim": 0.3,
+      "dur": 0.5
+     }
+    ]
+   },
+   "end": 13.6,
+   "show": 6.4,
+   "camera": [
+    {
+     "at": 6.466666666666667,
+     "focus": "headlight",
+     "zoom": 1.7,
+     "on": [
+      1240,
+      590
+     ],
+     "dur": 0.95
+    },
+    {
+     "at": 7.966666666666667,
+     "focus": "tank",
+     "zoom": 1.7,
+     "on": [
+      680,
+      590
+     ],
+     "dur": 0.95
+    },
+    {
+     "at": 9.466666666666667,
+     "focus": "engine",
+     "zoom": 1.7,
+     "on": [
+      680,
+      590
+     ],
+     "dur": 0.95
+    },
+    {
+     "at": 10.966666666666667,
+     "focus": "exhaust",
+     "zoom": 1.7,
+     "on": [
+      680,
+      590
+     ],
+     "dur": 0.95
+    }
+   ]
+  }
+ ]
+}

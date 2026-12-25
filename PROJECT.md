@@ -4,7 +4,7 @@ Makes bike review videos for a YouTube channel. A director agent plans each vide
 
 **Status:** the finder tools and a first version of the studio (the editor) work. Newest: `videos/bullet-650-value`, the first with the user's own voiceover.
 Earlier tests: `videos/bullet-650-test`, and `videos/graph-demo` for the charts.
-The style in `STYLE.md` is a draft until the user has judged that test.
+The user approved the style on 25 December 2026 with `videos/bullet-650-value`. `DIRECTOR.md` is the playbook for planning.
 
 ## Goal of the first version
 
@@ -45,6 +45,9 @@ clips and pictures are named by their library id, so `get` can fetch the same on
 - One bike stays on stage for the whole video. The camera moves; the bike does not dissolve into itself.
 - Pictures change while they are moving. A move never stops before a cut, and the video fades in and out.
 - The faster something moves, the smaller it must be. Fast frames get motion blur; still text stays sharp.
+- The approved video is a yardstick for quality, not a pattern. Core scenes return and adapt; signature scenes stay rare; `plan` refuses repetition.
+- The goal is a 15 to 20 minute video of the same quality, planned and drawn chapter by chapter.
+- Versions are kept in git on this computer. `approved-1` is the version the user approved.
 - No spoilers: nothing is on screen before the voice names it. `check` tests this.
 - No scene is longer than 7.5 s, and a video opens with movement and its first number at once.
 - Maps of India use India's own view of its borders. Dots on a map show an amount, and the video says what one dot is.

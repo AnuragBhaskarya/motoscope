@@ -165,6 +165,7 @@
  "scenes": [
   {
    "id": "sales",
+   "long": "made before the scene limit",
    "template": "Curve",
    "start": 0,
    "props": {
@@ -341,6 +342,7 @@
   },
   {
    "id": "rivals",
+   "long": "made before the scene limit",
    "template": "Bars",
    "start": 18.566666666666666,
    "join": {

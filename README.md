@@ -9,6 +9,7 @@ Tools for making bike review videos. The plan and its progress are in `PROJECT.m
 | `tools/mapmaker/` | Makes maps of a country for the studio |
 | `studio/` | Turns a video's plan into the video, with Remotion. Its `guide.md` says how |
 | `videos/` | One folder for each video |
+| `DIRECTOR.md` | How to plan a video. For the agent that directs it |
 
 ## Set up
 
@@ -47,6 +48,12 @@ Remotion is free for individuals and companies of up to 3 people. Larger compani
 .venv/bin/python -m unittest discover tools/clipfinder/tests
 .venv/bin/python -m unittest discover tools/picfinder/tests
 .venv/bin/python -m unittest discover tools/mapmaker/tests
+```
+
+After changing the studio, check that the approved look is the same:
+
+```bash
+node studio/studio.mjs approved bullet-650-value
 ```
 
 ## Adding a tool

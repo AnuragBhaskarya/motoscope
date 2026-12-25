@@ -1,4 +1,6 @@
-# Motoscope style and system (DRAFT; the folder layout is agreed, the rest waits for the user's view of the first test)
+# Motoscope style and system
+
+The look was approved by the user on 25 December 2026 with `videos/bullet-650-value`. `DIRECTOR.md` says how to plan a video in it.
 
 Reference: "2027 Cruisers Made for Comfort, Not Showing Off", Motorfiled, 12:38, 16:9,
 https://www.youtube.com/watch?v=sSQJgv6_XRs. Times below point into that video.

@@ -11,7 +11,7 @@ export type XY = [number, number];
 export type Pose = {at: number; focus: string | XY; zoom: number; on: XY; dur?: number; push?: number};
 export type Rig = {id: string; size: XY; wheelbase_in: number; points: Record<string, XY>};
 export type Scene = {id: string; template: string; start: number; end: number; show: number; join?: Join; camera?: Pose[]; props: any; ends?: string};
-export type Plan = {fps: number; duration: number; audio?: string; rig: Rig; bikes: Record<string, Rig>; scenes: Scene[]};
+export type Plan = {fps: number; duration: number; audio?: string; rig: Rig; bikes: Record<string, Rig>; scenes: Scene[]; frames?: string};
 
 export const PlanContext = createContext<Plan>(null as any);
 export const usePlan = () => useContext(PlanContext);
