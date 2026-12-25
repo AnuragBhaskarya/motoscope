@@ -57,6 +57,16 @@ In a few lines: that it is ready, how long a video takes to render here (the `re
 them, and what they can do next: give a script and a voiceover for a new video. Also say what is not in the repository: finished videos and voice recordings. To
 make `bullet-650-value` again they give you its mp3, and you run `node studio/studio.mjs voice bullet-650-value <file.mp3>` and then `render`.
 
+## Not proven yet
+
+Written on 25 December 2026, on the Linux computer. Check these first, fix them if needed, then remove the line and push.
+
+- **Setup has never run on a real Mac.** The packages and the browser exist for Macs, and the code was checked, but only this run shows it.
+- **`setup/media.py` has not been tested.** It fetches every clip and picture again. The `plans`, `approved look` and `render` tests need at least the picture of `stage-demo`.
+- **A piece of footage once covered other scenes** in the `approved look` picture (`reveal`, `price` and `duel`), while other tests ran and memory was
+  nearly full. The cause is not confirmed. If it happens here, repeat with fewer pages (`tabs` in `studio/.cache/machine.json`) and with `"gl": null`, find which one
+  stops it, and make `render` notice such a picture and draw it again. Look through the first finished video for stray pictures.
+
 ## Good to know
 
 | | |
