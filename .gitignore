@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+node_modules/
+studio/.cache/
+studio/.speech/
+studio/models/
+*.egg-info/
+# media: fetched again by library id, or kept by the user
+videos/*/out/
+videos/*/assets/clips/
+videos/*/assets/pictures/
+videos/*/assets/audio/*.wav
+videos/*/assets/audio/*.mp3
+videos/*/bikes/*/
+videos/*/review/frames/
+videos/*/review/stills/
+videos/*/review/*.jpg

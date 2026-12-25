@@ -1,0 +1,14 @@
+{
+  "id": "bullet-650", "bike": "Royal Enfield Bullet 650", "color": "Cannon Black", "faces": "right",
+  "cutout": "assets/pictures/royal-enfield-bullet-650-official-side-v-i26c68073-cutout.png",
+  "picture": "pic:i26c68073",
+  "picture_source": "https://www.royalenfield.com/us/en/motorcycles/bullet-650/ (hotspot-banner.png, picfinder i26c68073)",
+  "size": [1450, 856],
+  "wheelbase_in": 58.1,
+  "points": {
+    "rear_axle": [308, 652], "front_axle": [1240, 652], "ground": [774, 850],
+    "seat": [565, 358], "tank": [880, 305], "engine": [805, 575], "headlight": [1135, 250],
+    "bars": [905, 160], "exhaust": [290, 670], "tail": [75, 430], "side_panel": [570, 515]
+  },
+  "engine_mask": [[700,402],[780,394],[890,394],[918,450],[938,482],[985,488],[1005,540],[1002,610],[962,700],[890,752],[668,752],[655,690],[665,640],[655,600],[672,560],[700,540],[692,490]]
+}

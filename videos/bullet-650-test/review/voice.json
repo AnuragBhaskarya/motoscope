@@ -1,0 +1,53 @@
+{
+ "ok": true,
+ "script_made_from_recording": false,
+ "was_seconds": 49.1,
+ "now_seconds": 47.4,
+ "pauses_changed": [
+  {
+   "after": "650.",
+   "at": 11.08,
+   "was": 1.04,
+   "now": 0.87,
+   "why": "topic"
+  },
+  {
+   "after": "torque.",
+   "at": 22.24,
+   "was": 1.14,
+   "now": 0.88,
+   "why": "topic"
+  },
+  {
+   "after": "garage.",
+   "at": 32.74,
+   "was": 1.05,
+   "now": 0.87,
+   "why": "topic"
+  },
+  {
+   "after": "W800.",
+   "at": 42.78,
+   "was": 1.05,
+   "now": 0.87,
+   "why": "topic"
+  },
+  {
+   "after": "fast.",
+   "at": 46.23,
+   "was": 0.6,
+   "now": 0.44,
+   "why": "sentence"
+  }
+ ],
+ "please_check": [
+  {
+   "at": 20.16,
+   "until": 20.52,
+   "before": "and",
+   "type": "speech with no words here: a repeated start, a noise or a mumble"
+  }
+ ],
+ "words_same_after_editing_%": 100.0,
+ "words_a_minute": 142
+}

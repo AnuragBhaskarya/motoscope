@@ -1,0 +1,140 @@
+{
+  "bike": "Royal Enfield Bullet 650, W800, T100",
+  "year": 2027,
+  "market": "US",
+  "checked": "2026-12-25",
+  "sources": {
+    "mc": "https://www.motorcycle.com/specs/royal-enfield/standard/2027/bullet/650/detail.html",
+    "rider": "https://ridermagazine.com/2026-royal-enfield-bullet-650-preview/",
+    "um": "https://ultimatemotorcycling.com/2025/11/07/2026-royal-enfield-bullet-650-first-look-10-fast-facts/",
+    "kawasaki": "https://www.kawasaki.com/en-us/motorcycle/w/retro-classic/w800/2027-w800-abs",
+    "revzilla": "https://www.revzilla.com/common-tread/triumph-updates-2026-bonneville-range-with-new-tech",
+    "mc_t100": "https://www.motorcycle.com/specs/triumph/standard/2026/bonneville-t100/base/detail.html"
+  },
+  "facts": {
+    "name_debut": {
+      "value": 1932,
+      "unit": "year",
+      "sources": [
+        "rider"
+      ]
+    },
+    "model_year": {
+      "value": 2027,
+      "unit": "year",
+      "sources": [
+        "mc"
+      ]
+    },
+    "displacement": {
+      "value": 648,
+      "unit": "cc",
+      "sources": [
+        "um",
+        "rider",
+        "mc"
+      ]
+    },
+    "power": {
+      "value": 46,
+      "unit": "hp",
+      "sources": [
+        "um",
+        "rider",
+        "mc"
+      ]
+    },
+    "torque": {
+      "value": 39,
+      "unit": "lb-ft",
+      "sources": [
+        "um",
+        "rider"
+      ],
+      "note": "38.6 rounded"
+    },
+    "seat_height": {
+      "value": 31.5,
+      "unit": "in",
+      "sources": [
+        "um",
+        "rider",
+        "mc"
+      ]
+    },
+    "weight": {
+      "value": 536,
+      "unit": "lb",
+      "sources": [
+        "um",
+        "rider",
+        "mc"
+      ]
+    },
+    "wheelbase": {
+      "value": 58.1,
+      "unit": "in",
+      "sources": [
+        "um",
+        "mc"
+      ]
+    },
+    "price": {
+      "value": 7799,
+      "unit": "usd",
+      "sources": [
+        "mc"
+      ],
+      "note": "MSRP, plus $545 destination"
+    },
+    "warranty": {
+      "value": 3,
+      "unit": "years",
+      "sources": [
+        "mc"
+      ]
+    },
+    "destination": {
+      "value": 545,
+      "unit": "usd",
+      "sources": [
+        "mc"
+      ]
+    },
+    "rival_prices": {
+      "value": [
+        7799,
+        10999,
+        11495
+      ],
+      "unit": "USD",
+      "sources": [
+        "mc",
+        "kawasaki",
+        "revzilla"
+      ],
+      "note": "MSRP. Bullet 650 2027, W800 ABS 2027, T100 2026"
+    },
+    "price_gap": {
+      "value": 3200,
+      "unit": "USD",
+      "sources": [
+        "mc",
+        "kawasaki"
+      ],
+      "note": "10,999 - 7,799"
+    },
+    "years": {
+      "value": [
+        2026,
+        2027
+      ],
+      "unit": "model years",
+      "sources": [
+        "mc",
+        "kawasaki",
+        "mc_t100"
+      ]
+    }
+  }
+}

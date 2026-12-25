@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipfinder"
+version = "1.0.0"
+description = "Finds, checks and cuts short video clips. Made to be called by agents."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp[default]>=2026.12",
+    "pillow>=10",
+    "numpy>=2,<3",  # mtcnn-opencv uses functions that NumPy plans to remove
+    "opencv-python-headless>=5",
+    "mtcnn-opencv==1.0.2",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+
+[project.scripts]
+clipfinder = "clipfinder.cli:main"
+
+[tool.setuptools]
+packages = ["clipfinder"]
+package-dir = { clipfinder = "." }  # this folder is the package
+
+[tool.setuptools.package-data]
+clipfinder = ["guide.md"]

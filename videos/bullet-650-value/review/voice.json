@@ -1,0 +1,32 @@
+{
+ "ok": true,
+ "script_made_from_recording": false,
+ "was_seconds": 67.32,
+ "now_seconds": 69.86,
+ "pauses_changed": [
+  {
+   "after": "year.",
+   "at": 57.42,
+   "was": 0.19,
+   "now": 1.1,
+   "why": "you asked for this length"
+  },
+  {
+   "after": "earlier.",
+   "at": 60.2,
+   "was": 0.37,
+   "now": 1.8,
+   "why": "you asked for this length"
+  }
+ ],
+ "please_check": [
+  {
+   "at": 39.58,
+   "script": "cc",
+   "heard": "cubic centimeter",
+   "type": "different words"
+  }
+ ],
+ "words_same_after_editing_%": 100.0,
+ "words_a_minute": 136
+}

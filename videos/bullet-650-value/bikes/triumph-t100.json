@@ -1,0 +1,90 @@
+{
+ "id": "triumph-t100",
+ "bike": "Triumph Bonneville T100",
+ "color": "Jet Black",
+ "faces": "right",
+ "cutout": "assets/pictures/triumph-bonneville-t100-right-side-view-i572506e9-cutout.png",
+ "picture": "pic:i572506e9",
+ "picture_source": "https://www.triumphmotorcycles.com/motorcycles/classic/bonneville/bonneville-t100",
+ "size": [
+  1764,
+  1117
+ ],
+ "wheelbase_in": 57.1,
+ "points": {
+  "rear_axle": [
+   315,
+   847
+  ],
+  "front_axle": [
+   1475,
+   847
+  ],
+  "ground": [
+   895,
+   1105
+  ],
+  "seat": [
+   640,
+   448
+  ],
+  "tank": [
+   1000,
+   400
+  ],
+  "engine": [
+   930,
+   720
+  ],
+  "headlight": [
+   1400,
+   335
+  ],
+  "bars": [
+   1090,
+   200
+  ],
+  "exhaust": [
+   330,
+   850
+  ],
+  "tail": [
+   30,
+   560
+  ]
+ },
+ "engine_mask": [
+  [
+   780,
+   520
+  ],
+  [
+   1080,
+   520
+  ],
+  [
+   1110,
+   640
+  ],
+  [
+   1100,
+   860
+  ],
+  [
+   1000,
+   930
+  ],
+  [
+   760,
+   930
+  ],
+  [
+   740,
+   760
+  ],
+  [
+   770,
+   640
+  ]
+ ]
+}

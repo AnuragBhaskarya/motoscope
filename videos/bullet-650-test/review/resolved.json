@@ -1,0 +1,716 @@
+{
+ "fps": 30,
+ "duration": 48.56666666666667,
+ "bikes": {
+  "bullet-650": {
+   "id": "bullet-650",
+   "wheelbase_in": 58.1,
+   "size": [
+    933.48,
+    551.07
+   ],
+   "points": {
+    "rear_axle": [
+     198.28,
+     419.74
+    ],
+    "front_axle": [
+     798.28,
+     419.74
+    ],
+    "ground": [
+     498.28,
+     547.21
+    ],
+    "seat": [
+     363.73,
+     230.47
+    ],
+    "tank": [
+     566.52,
+     196.35
+    ],
+    "engine": [
+     518.24,
+     370.17
+    ],
+    "headlight": [
+     730.69,
+     160.94
+    ],
+    "bars": [
+     582.62,
+     103
+    ],
+    "exhaust": [
+     186.7,
+     431.33
+    ],
+    "tail": [
+     48.28,
+     276.82
+    ],
+    "side_panel": [
+     366.95,
+     331.55
+    ]
+   }
+  }
+ },
+ "audio": "assets/audio/mix.wav",
+ "rig": {
+  "id": "bullet-650",
+  "wheelbase_in": 58.1,
+  "size": [
+   933.48,
+   551.07
+  ],
+  "points": {
+   "rear_axle": [
+    198.28,
+    419.74
+   ],
+   "front_axle": [
+    798.28,
+    419.74
+   ],
+   "ground": [
+    498.28,
+    547.21
+   ],
+   "seat": [
+    363.73,
+    230.47
+   ],
+   "tank": [
+    566.52,
+    196.35
+   ],
+   "engine": [
+    518.24,
+    370.17
+   ],
+   "headlight": [
+    730.69,
+    160.94
+   ],
+   "bars": [
+    582.62,
+    103
+   ],
+   "exhaust": [
+    186.7,
+    431.33
+   ],
+   "tail": [
+    48.28,
+    276.82
+   ],
+   "side_panel": [
+    366.95,
+    331.55
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "template": "YearWindow",
+   "start": 0,
+   "props": {
+    "year": 1932,
+    "at": -0.4,
+    "flyAt": 1.8666666666666667,
+    "name": "BULLET",
+    "nameAt": 4.266666666666667,
+    "credit": "Archive: Royal Enfield",
+    "shots": [
+     {
+      "src": "assets/clips/smooth/factory-eb7a4ab91e.png",
+      "still": 0.3,
+      "zoom": [
+       1.05,
+       1.16
+      ],
+      "at": 0,
+      "show": 0,
+      "until": 2.566666666666667
+     },
+     {
+      "src": "assets/clips/smooth/snow-3cfe586e75.png",
+      "at": 2.566666666666667,
+      "still": 0.6,
+      "join": {
+       "type": "fade",
+       "dur": 0.35
+      },
+      "zoom": [
+       1.05,
+       1.16
+      ],
+      "show": 2.2333333333333334,
+      "until": 5.133333333333334
+     }
+    ]
+   },
+   "end": 5.133333333333334,
+   "show": 0
+  },
+  {
+   "id": "years",
+   "template": "YearCount",
+   "start": 5.133333333333334,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "from": 1932,
+    "to": 2027,
+    "at": 5.133333333333334,
+    "stopAt": 6.133333333333334
+   },
+   "end": 6.633333333333334,
+   "show": 4.9
+  },
+  {
+   "id": "tank",
+   "template": "Footage",
+   "start": 6.633333333333334,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/tank-708fcaffd8.mp4",
+      "from": 0.8,
+      "rate": 0.62,
+      "zoom": [
+       1.02,
+       1.12
+      ],
+      "origin": "35% 50%",
+      "label": "STILL ON THE TANK",
+      "labelAt": 7.033333333333333,
+      "credit": "Footage: Royal Enfield",
+      "at": 6.633333333333334,
+      "show": 6.4,
+      "until": 8.466666666666667
+     }
+    ]
+   },
+   "end": 8.466666666666667,
+   "show": 6.4
+  },
+  {
+   "id": "reveal",
+   "template": "Reveal",
+   "start": 8.466666666666667,
+   "join": {
+    "type": "fade",
+    "dur": 0.4
+   },
+   "camera": [
+    {
+     "at": 0,
+     "focus": "ground",
+     "zoom": 1.4,
+     "on": [
+      960,
+      1000
+     ],
+     "push": 0
+    },
+    {
+     "at": 8.233333333333333,
+     "focus": "ground",
+     "zoom": 1.22,
+     "on": [
+      960,
+      935
+     ],
+     "dur": 2
+    }
+   ],
+   "props": {
+    "kicker": "2027 ROYAL ENFIELD",
+    "name": "BULLET",
+    "number": "650",
+    "at": 9.066666666666666,
+    "nameAt": [
+     9.9,
+     10.166666666666666
+    ],
+    "sweep": [
+     9.9
+    ],
+    "light": [
+     {
+      "at": 0,
+      "bike": 0.02,
+      "room": 0.12,
+      "rim": 1,
+      "dur": 0
+     },
+     {
+      "at": 9.066666666666666,
+      "bike": 1,
+      "room": 1,
+      "rim": 0.25,
+      "dur": 0.8
+     }
+    ]
+   },
+   "end": 11.966666666666667,
+   "show": 8.066666666666666
+  },
+  {
+   "id": "details",
+   "template": "Footage",
+   "start": 11.966666666666667,
+   "join": {
+    "type": "through",
+    "dur": 0.2,
+    "origin": "54% 47%"
+   },
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/pinstripe-d78e619437.mp4",
+      "from": 1.4,
+      "rate": 1.2,
+      "zoom": [
+       1,
+       1.1
+      ],
+      "label": "GOLD PINSTRIPES",
+      "credit": "Footage: Royal Enfield",
+      "at": 11.966666666666667,
+      "show": 11.766666666666667,
+      "until": 13.366666666666667
+     },
+     {
+      "src": "assets/clips/smooth/headlight-676bfbeff1.mp4",
+      "from": 0.4,
+      "zoom": [
+       1.27,
+       1.36
+      ],
+      "origin": "88% 50%",
+      "label": "ROUND HEADLIGHT",
+      "credit": "Footage: Autocar India",
+      "at": 13.366666666666667,
+      "join": {
+       "type": "through",
+       "dur": 0.2,
+       "amount": 0.6
+      },
+      "show": 13.166666666666666,
+      "until": 14.766666666666667
+     },
+     {
+      "src": "assets/pictures/royal-enfield-bullet-650-seat-i89f28d6f.jpg",
+      "zoom": [
+       1.14,
+       1.02
+      ],
+      "origin": "45% 45%",
+      "label": "PROPER BENCH SEAT",
+      "labelAt": 15.033333333333333,
+      "credit": "Photo: BikeWale",
+      "at": 14.766666666666667,
+      "join": {
+       "type": "pull",
+       "dur": 0.25
+      },
+      "show": 14.533333333333333,
+      "until": 16.566666666666666
+     }
+    ]
+   },
+   "end": 16.566666666666666,
+   "show": 11.766666666666667
+  },
+  {
+   "id": "engine",
+   "template": "Engine",
+   "start": 16.566666666666666,
+   "join": {
+    "type": "pull",
+    "dur": 0.3
+   },
+   "camera": [
+    {
+     "at": 16.1,
+     "focus": "seat",
+     "zoom": 2,
+     "on": [
+      900,
+      560
+     ],
+     "dur": 0
+    },
+    {
+     "at": 16.466666666666665,
+     "focus": "engine",
+     "zoom": 1.9,
+     "on": [
+      560,
+      570
+     ],
+     "dur": 1.1
+    }
+   ],
+   "props": {
+    "title": "PARALLEL TWIN",
+    "at": 16.6,
+    "figures": [
+     {
+      "value": {
+       "value": 648,
+       "unit": "cc"
+      },
+      "label": "CC",
+      "at": 16.733333333333334
+     },
+     {
+      "value": {
+       "value": 46,
+       "unit": "hp"
+      },
+      "label": "HP",
+      "at": 18.533333333333335
+     },
+     {
+      "value": {
+       "value": 39,
+       "unit": "lb-ft"
+      },
+      "label": "LB-FT",
+      "at": 19.966666666666665
+     }
+    ],
+    "light": [
+     {
+      "at": 16.1,
+      "bike": 1,
+      "room": 0.75,
+      "rim": 0.2,
+      "dur": 0
+     }
+    ]
+   },
+   "end": 22.3,
+   "show": 16.266666666666666
+  },
+  {
+   "id": "honest",
+   "template": "HonestPart",
+   "start": 22.3,
+   "camera": [
+    {
+     "at": 22.066666666666666,
+     "focus": "ground",
+     "zoom": 1.2,
+     "on": [
+      1395,
+      930
+     ],
+     "dur": 1.2
+    }
+   ],
+   "props": {
+    "at": 22.5,
+    "words": [
+     {
+      "text": "THE",
+      "at": 22.933333333333334
+     },
+     {
+      "text": "HONEST",
+      "at": 23.066666666666666
+     },
+     {
+      "text": "PART",
+      "at": 23.1
+     }
+    ],
+    "light": [
+     {
+      "at": 22.3,
+      "bike": 0.16,
+      "room": 0.45,
+      "rim": 0.9,
+      "cool": 1,
+      "dur": 0.5
+     }
+    ]
+   },
+   "end": 24.266666666666666,
+   "show": 22.3
+  },
+  {
+   "id": "seat",
+   "template": "Measure",
+   "start": 24.266666666666666,
+   "camera": [
+    {
+     "at": 24,
+     "focus": "ground",
+     "zoom": 1.24,
+     "on": [
+      1345,
+      940
+     ],
+     "dur": 1.1
+    }
+   ],
+   "props": {
+    "label": "SEAT HEIGHT",
+    "value": {
+     "value": 31.5,
+     "unit": "in"
+    },
+    "unit": "IN",
+    "at": 24.266666666666666,
+    "valueAt": 24.766666666666666,
+    "to": "seat",
+    "light": [
+     {
+      "at": 24.266666666666666,
+      "bike": 0.95,
+      "room": 0.8,
+      "rim": 0.3,
+      "cool": 0.8
+     }
+    ]
+   },
+   "end": 27.566666666666666,
+   "show": 24.266666666666666
+  },
+  {
+   "id": "weight",
+   "template": "Weight",
+   "start": 27.566666666666666,
+   "camera": [
+    {
+     "at": 27.333333333333332,
+     "focus": "ground",
+     "zoom": 1.02,
+     "on": [
+      960,
+      885
+     ],
+     "dur": 0.7
+    },
+    {
+     "at": 30.366666666666667,
+     "focus": "ground",
+     "zoom": 1.08,
+     "on": [
+      985,
+      892
+     ],
+     "dur": 1.6
+    }
+   ],
+   "props": {
+    "value": {
+     "value": 536,
+     "unit": "lb"
+    },
+    "unit": "LB",
+    "hitAt": 28.766666666666666,
+    "note": "YOU'LL FEEL IT IN THE GARAGE",
+    "noteAt": 30.366666666666667,
+    "light": [
+     {
+      "at": 27.566666666666666,
+      "bike": 1,
+      "room": 0.9,
+      "rim": 0.3,
+      "cool": 0.7
+     }
+    ]
+   },
+   "end": 32.5,
+   "show": 27.566666666666666
+  },
+  {
+   "id": "price",
+   "template": "Price",
+   "start": 32.5,
+   "camera": [
+    {
+     "at": 32.266666666666666,
+     "focus": "ground",
+     "zoom": 1.12,
+     "on": [
+      580,
+      920
+     ],
+     "dur": 1.2
+    }
+   ],
+   "props": {
+    "label": "2027 US STARTING PRICE",
+    "value": {
+     "value": 7799,
+     "unit": "usd"
+    },
+    "at": 32.666666666666664,
+    "valueAt": 33.63333333333333,
+    "extra": "3-YEAR WARRANTY",
+    "extraAt": 36.46666666666667,
+    "small": "MSRP, plus $545 destination",
+    "sweep": [
+     34.733333333333334
+    ],
+    "light": [
+     {
+      "at": 32.5,
+      "bike": 1,
+      "room": 1,
+      "rim": 0.25,
+      "cool": 0
+     }
+    ]
+   },
+   "end": 37.86666666666667,
+   "show": 32.5
+  },
+  {
+   "id": "rivals",
+   "template": "Bars",
+   "start": 37.86666666666667,
+   "join": {
+    "type": "through",
+    "dur": 0.25
+   },
+   "props": {
+    "at": 37.86666666666667,
+    "credit": "2027 Bullet 650 and W800, 2026 T100",
+    "rows": [
+     {
+      "name": "BULLET 650",
+      "note": "Royal Enfield",
+      "main": true
+     },
+     {
+      "name": "W800",
+      "note": "Kawasaki"
+     },
+     {
+      "name": "BONNEVILLE T100",
+      "note": "Triumph"
+     }
+    ],
+    "sets": [
+     {
+      "title": "AGAINST THE RIVALS",
+      "sub": "US starting price before fees",
+      "at": 37.86666666666667,
+      "prefix": "$",
+      "values": [
+       7799,
+       10999,
+       11495
+      ],
+      "show": [
+       37.96666666666667,
+       38.13333333333333,
+       38.266666666666666
+      ]
+     }
+    ],
+    "gap": {
+     "set": 0,
+     "from": 0,
+     "to": 1,
+     "text": "$3,200 LESS",
+     "at": 39.1
+    },
+    "shots": [
+     {
+      "src": "assets/clips/smooth/ride-0a57c2a6f7.mp4",
+      "rate": 0.6,
+      "zoom": [
+       1,
+       1.05
+      ],
+      "at": 37.86666666666667,
+      "show": 37.63333333333333,
+      "until": 42.2
+     }
+    ]
+   },
+   "end": 42.2,
+   "show": 37.63333333333333
+  },
+  {
+   "id": "verdict",
+   "template": "Verdict",
+   "start": 42.2,
+   "join": {
+    "type": "through",
+    "dur": 0.25,
+    "amount": 0.6
+   },
+   "props": {
+    "fast": "GO FAST",
+    "fastAt": 44.1,
+    "slow": "SLOW DOWN",
+    "slowAt": 46.06666666666667,
+    "credit": "Footage: Royal Enfield",
+    "shots": [
+     {
+      "src": "assets/clips/smooth/golden-a3c0797009.mp4",
+      "rate": 0.68,
+      "zoom": [
+       1,
+       1.06
+      ],
+      "at": 42.2,
+      "show": 41.96666666666667,
+      "until": 43.8
+     },
+     {
+      "src": "assets/clips/smooth/rideall-6081f2a2b5.mp4",
+      "at": 43.8,
+      "from": 1,
+      "rate": [
+       [
+        0,
+        2.4
+       ],
+       [
+        1.5,
+        2.4
+       ],
+       [
+        2.2,
+        0.7
+       ]
+      ],
+      "join": {
+       "type": "through",
+       "dur": 0.25,
+       "amount": 0.6
+      },
+      "zoom": [
+       1.04,
+       1.08
+      ],
+      "origin": "0% 70%",
+      "show": 43.56666666666667,
+      "until": 48.56666666666667
+     }
+    ]
+   },
+   "end": 48.56666666666667,
+   "show": 41.96666666666667
+  }
+ ]
+}

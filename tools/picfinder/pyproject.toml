@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "picfinder"
+version = "1.0.0"
+description = "Finds bike pictures and cuts out their backgrounds. Made to be called by agents."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "pillow>=11",
+    "numpy>=2,<3",
+    "opencv-python-headless>=5",
+    "withoutbg==1.6.0",  # cutout.py uses its internals to stay on the small model
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+
+[project.scripts]
+picfinder = "picfinder.cli:main"
+
+[tool.setuptools]
+packages = ["picfinder"]
+package-dir = { picfinder = "." }  # this folder is the package
+
+[tool.setuptools.package-data]
+picfinder = ["guide.md", "sites.toml"]

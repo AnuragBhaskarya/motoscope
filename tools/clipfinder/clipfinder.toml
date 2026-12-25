@@ -1,0 +1,4 @@
+# Settings for clipfinder. Paths are relative to this file.
+home = "data"
+# size = "1080x1920"
+# fps = 30

@@ -1,0 +1,1109 @@
+{
+ "fps": 30,
+ "duration": 71.63333333333334,
+ "bikes": {
+  "kawasaki-w800": {
+   "id": "kawasaki-w800",
+   "wheelbase_in": 57.7,
+   "size": [
+    890.34,
+    521.5
+   ],
+   "points": {
+    "rear_axle": [
+     160.75,
+     387.54
+    ],
+    "front_axle": [
+     760.75,
+     387.54
+    ],
+    "ground": [
+     461.06,
+     518.38
+    ],
+    "seat": [
+     339.56,
+     211.84
+    ],
+    "tank": [
+     529.6,
+     180.69
+    ],
+    "engine": [
+     485.98,
+     348.91
+    ],
+    "headlight": [
+     700.93,
+     146.42
+    ],
+    "bars": [
+     560.75,
+     102.8
+    ],
+    "exhaust": [
+     230.53,
+     424.92
+    ],
+    "tail": [
+     18.69,
+     211.84
+    ]
+   }
+  },
+  "triumph-t100": {
+   "id": "triumph-t100",
+   "wheelbase_in": 57.1,
+   "size": [
+    912.41,
+    577.76
+   ],
+   "points": {
+    "rear_axle": [
+     162.93,
+     438.1
+    ],
+    "front_axle": [
+     762.93,
+     438.1
+    ],
+    "ground": [
+     462.93,
+     571.55
+    ],
+    "seat": [
+     331.03,
+     231.72
+    ],
+    "tank": [
+     517.24,
+     206.9
+    ],
+    "engine": [
+     481.03,
+     372.41
+    ],
+    "headlight": [
+     724.14,
+     173.28
+    ],
+    "bars": [
+     563.79,
+     103.45
+    ],
+    "exhaust": [
+     170.69,
+     439.66
+    ],
+    "tail": [
+     15.52,
+     289.66
+    ]
+   }
+  },
+  "bullet-650": {
+   "id": "bullet-650",
+   "wheelbase_in": 58.1,
+   "size": [
+    933.48,
+    551.07
+   ],
+   "points": {
+    "rear_axle": [
+     198.28,
+     419.74
+    ],
+    "front_axle": [
+     798.28,
+     419.74
+    ],
+    "ground": [
+     498.28,
+     547.21
+    ],
+    "seat": [
+     363.73,
+     230.47
+    ],
+    "tank": [
+     566.52,
+     196.35
+    ],
+    "engine": [
+     518.24,
+     370.17
+    ],
+    "headlight": [
+     730.69,
+     160.94
+    ],
+    "bars": [
+     582.62,
+     103
+    ],
+    "exhaust": [
+     186.7,
+     431.33
+    ],
+    "tail": [
+     48.28,
+     276.82
+    ],
+    "side_panel": [
+     366.95,
+     331.55
+    ]
+   }
+  }
+ },
+ "rig": {
+  "id": "bullet-650",
+  "wheelbase_in": 58.1,
+  "size": [
+   933.48,
+   551.07
+  ],
+  "points": {
+   "rear_axle": [
+    198.28,
+    419.74
+   ],
+   "front_axle": [
+    798.28,
+    419.74
+   ],
+   "ground": [
+    498.28,
+    547.21
+   ],
+   "seat": [
+    363.73,
+    230.47
+   ],
+   "tank": [
+    566.52,
+    196.35
+   ],
+   "engine": [
+    518.24,
+    370.17
+   ],
+   "headlight": [
+    730.69,
+    160.94
+   ],
+   "bars": [
+    582.62,
+    103
+   ],
+   "exhaust": [
+    186.7,
+    431.33
+   ],
+   "tail": [
+    48.28,
+    276.82
+   ],
+   "side_panel": [
+    366.95,
+    331.55
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "ride",
+   "template": "Footage",
+   "start": 0,
+   "energy": 2,
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/golden-5ce9577a75.mp4",
+      "rate": 0.72,
+      "zoom": [
+       1.12,
+       1.02
+      ],
+      "label": "2027",
+      "labelAt": 0.16666666666666666,
+      "size": 300,
+      "at": 0,
+      "show": 0,
+      "until": 1.4666666666666666
+     },
+     {
+      "src": "assets/clips/smooth/tank-2a7f37bcb8.mp4",
+      "at": 1.4666666666666666,
+      "from": 0.82,
+      "rate": 1,
+      "zoom": [
+       1.3,
+       1.12
+      ],
+      "origin": "35% 50%",
+      "join": {
+       "type": "through",
+       "dur": 0.2
+      },
+      "show": 1.2666666666666666,
+      "until": 2.2
+     }
+    ]
+   },
+   "end": 2.2,
+   "show": 0
+  },
+  {
+   "id": "reveal",
+   "template": "Reveal",
+   "start": 2.2,
+   "join": {
+    "type": "through",
+    "dur": 0.2,
+    "origin": "35% 50%"
+   },
+   "camera": [
+    {
+     "at": 0,
+     "focus": "ground",
+     "zoom": 1.5,
+     "on": [
+      960,
+      1010
+     ],
+     "push": 0
+    },
+    {
+     "at": 2,
+     "focus": "ground",
+     "zoom": 1.2,
+     "on": [
+      960,
+      935
+     ],
+     "dur": 1.3
+    }
+   ],
+   "props": {
+    "leave": 0.3,
+    "kicker": "ROYAL ENFIELD",
+    "name": "BULLET",
+    "number": "650",
+    "at": 2.2666666666666666,
+    "nameAt": [
+     2.2666666666666666,
+     2.566666666666667
+    ],
+    "sweep": [
+     2.2666666666666666
+    ],
+    "light": [
+     {
+      "at": 0,
+      "bike": 0.1,
+      "room": 0.2,
+      "rim": 1,
+      "dur": 0
+     },
+     {
+      "at": 2.1666666666666665,
+      "bike": 1,
+      "room": 1,
+      "rim": 0.25,
+      "dur": 0.5
+     }
+    ]
+   },
+   "end": 3.533333333333333,
+   "show": 2
+  },
+  {
+   "id": "price",
+   "template": "BigBehind",
+   "start": 3.533333333333333,
+   "energy": 3,
+   "camera": [
+    {
+     "at": 3.3,
+     "focus": "ground",
+     "zoom": 1.02,
+     "on": [
+      960,
+      945
+     ],
+     "dur": 1.1
+    }
+   ],
+   "props": {
+    "small": "IN THE US, BEFORE FEES",
+    "smallAt": 3.6,
+    "value": {
+     "value": 7799,
+     "unit": "USD"
+    },
+    "prefix": "$",
+    "at": 3.7333333333333334,
+    "size": 590,
+    "x": 215,
+    "y": 130,
+    "sweep": [
+     5.6
+    ]
+   },
+   "end": 6.9,
+   "show": 3.533333333333333
+  },
+  {
+   "id": "duel",
+   "template": "Duel",
+   "start": 6.9,
+   "camera": [
+    {
+     "at": 6.6,
+     "focus": "ground",
+     "zoom": 0.94,
+     "on": [
+      492,
+      935
+     ],
+     "dur": 1
+    }
+   ],
+   "props": {
+    "rival": "kawasaki-w800",
+    "says": "Kawasaki",
+    "name": "KAWASAKI W800",
+    "gap": "$3,200 LESS",
+    "gapAt": 7.166666666666667,
+    "rivalAt": 9.233333333333333,
+    "own": {
+     "value": 7799,
+     "unit": "USD"
+    },
+    "price": {
+     "value": 10999,
+     "unit": "USD"
+    }
+   },
+   "end": 11.133333333333333,
+   "show": 6.9
+  },
+  {
+   "id": "split",
+   "template": "Split",
+   "start": 11.133333333333333,
+   "energy": 1,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/ride-db3416b00b.mp4",
+      "rate": 0.7,
+      "until": 15.2,
+      "zoom": [
+       1,
+       1.08
+      ],
+      "at": 11.133333333333333,
+      "show": 10.9
+     },
+     {
+      "src": "assets/clips/smooth/pinstripe-3187fcab62.mp4",
+      "side": 0,
+      "at": 11.433333333333334,
+      "until": 15.2,
+      "rate": 0.9,
+      "zoom": [
+       1.15,
+       1.04
+      ],
+      "show": 11.433333333333334
+     },
+     {
+      "src": "assets/clips/smooth/rideclose-cff09e556b.mp4",
+      "side": 1,
+      "at": 13.166666666666666,
+      "until": 15.2,
+      "rate": 0.9,
+      "zoom": [
+       1.04,
+       1.14
+      ],
+      "show": 13.166666666666666
+     }
+    ],
+    "sides": [
+     {
+      "small": "WHAT YOU",
+      "text": "GIVE UP",
+      "at": 11.633333333333333
+     },
+     {
+      "small": "WHAT YOU",
+      "text": "DON'T",
+      "at": 13.4
+     }
+    ]
+   },
+   "end": 15.2,
+   "show": 10.9
+  },
+  {
+   "id": "torque",
+   "template": "Race",
+   "start": 15.2,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.2
+   },
+   "props": {
+    "title": "TORQUE",
+    "titleAt": 15.166666666666666,
+    "unit": "LB-FT",
+    "credit": "Makers' figures, US models",
+    "rows": [
+     {
+      "bike": "bullet-650",
+      "says": "Bullet",
+      "name": "BULLET 650",
+      "main": true,
+      "at": 16.133333333333333,
+      "valueAt": 16.666666666666668,
+      "value": 39
+     },
+     {
+      "bike": "kawasaki-w800",
+      "says": "Kawasaki",
+      "name": "KAWASAKI W800",
+      "at": 18.366666666666667,
+      "valueAt": 19.233333333333334,
+      "value": 46.5
+     }
+    ]
+   },
+   "end": 21.066666666666666,
+   "show": 15
+  },
+  {
+   "id": "triumph",
+   "template": "PhotoDepth",
+   "start": 21.066666666666666,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "name": "TRIUMPH T100",
+    "nameAt": 21.166666666666668,
+    "says": "Triumph",
+    "layer": "assets/pictures/t100-beach-layer.png",
+    "shots": [
+     {
+      "src": "assets/clips/smooth/triumph-d5466f519d.mp4",
+      "rate": 1.2,
+      "zoom": [
+       1,
+       1.1
+      ],
+      "origin": "60% 60%",
+      "at": 21.066666666666666,
+      "show": 20.833333333333332,
+      "until": 22.333333333333332
+     },
+     {
+      "src": "assets/pictures/triumph-bonneville-t100-right-side-view-ic9f21444.jpg",
+      "at": 22.333333333333332,
+      "join": {
+       "type": "fade",
+       "dur": 0.2
+      },
+      "show": 22.133333333333333,
+      "until": 28.166666666666668
+     }
+    ],
+    "steps": [
+     {
+      "value": 59,
+      "unit": "LB-FT",
+      "at": 22.433333333333334,
+      "size": 540,
+      "x": 112,
+      "y": 76
+     },
+     {
+      "value": 11495,
+      "prefix": "$",
+      "at": 24.233333333333334,
+      "size": 340,
+      "x": 112,
+      "y": 240
+     }
+    ]
+   },
+   "end": 28.166666666666668,
+   "show": 20.833333333333332
+  },
+  {
+   "id": "weight",
+   "template": "Balance",
+   "start": 28.166666666666668,
+   "energy": 1,
+   "join": {
+    "type": "through",
+    "dur": 0.2
+   },
+   "props": {
+    "title": "WEIGHT",
+    "titleAt": 28.1,
+    "bikes": [
+     "bullet-650",
+     "kawasaki-w800"
+    ],
+    "names": [
+     "BULLET 650",
+     "KAWASAKI W800"
+    ],
+    "says": [
+     "Bullet",
+     "Kawasaki"
+    ],
+    "enterAt": [
+     29.233333333333334,
+     32.733333333333334
+    ],
+    "values": [
+     536,
+     498
+    ],
+    "valueAt": [
+     29.666666666666668,
+     32.93333333333333
+    ],
+    "unit": "LB",
+    "gap": {
+     "text": "+38 LB",
+     "at": 31.766666666666666
+    },
+    "credit": "Ready to ride. Both bikes at the same scale"
+   },
+   "end": 34.06666666666667,
+   "show": 27.966666666666665
+  },
+  {
+   "id": "garage",
+   "template": "Garage",
+   "start": 34.06666666666667,
+   "energy": 1,
+   "join": {
+    "type": "fade",
+    "dur": 0.3
+   },
+   "props": {
+    "bike": "bullet-650",
+    "at": 34.03333333333333,
+    "pushAt": 34.86666666666667,
+    "text": "+38 LB",
+    "textAt": 34.666666666666664
+   },
+   "end": 36.53333333333333,
+   "show": 33.766666666666666
+  },
+  {
+   "id": "keep",
+   "template": "Footage",
+   "start": 36.53333333333333,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.2
+   },
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/royal-102cc27478.mp4",
+      "from": 0.4,
+      "rate": 1.4,
+      "zoom": [
+       1.5,
+       1.2
+      ],
+      "origin": "50% 75%",
+      "label": "YOU KEEP",
+      "labelAt": 36.56666666666667,
+      "size": 150,
+      "at": 36.53333333333333,
+      "show": 36.333333333333336,
+      "until": 37.733333333333334
+     },
+     {
+      "src": "assets/clips/smooth/royal-7469dcdc99.mp4",
+      "at": 37.733333333333334,
+      "from": 0.7,
+      "rate": 0.9,
+      "zoom": [
+       1.25,
+       1.5
+      ],
+      "origin": "50% 72%",
+      "join": {
+       "type": "through",
+       "dur": 0.2,
+       "amount": 0.7
+      },
+      "label": "THE BIKE",
+      "labelAt": 37.63333333333333,
+      "size": 150,
+      "show": 37.53333333333333,
+      "until": 38.833333333333336
+     }
+    ]
+   },
+   "end": 38.833333333333336,
+   "show": 36.333333333333336
+  },
+  {
+   "id": "engine",
+   "template": "Engine",
+   "start": 38.833333333333336,
+   "join": {
+    "type": "pull",
+    "dur": 0.25
+   },
+   "camera": [
+    {
+     "at": 38.266666666666666,
+     "focus": "seat",
+     "zoom": 2,
+     "on": [
+      900,
+      560
+     ],
+     "dur": 0
+    },
+    {
+     "at": 38.666666666666664,
+     "focus": "engine",
+     "zoom": 1.9,
+     "on": [
+      560,
+      570
+     ],
+     "dur": 1
+    }
+   ],
+   "props": {
+    "title": "THE ENGINE",
+    "at": 38.766666666666666,
+    "figures": [
+     {
+      "value": {
+       "value": 648,
+       "unit": "cc"
+      },
+      "label": "CC",
+      "at": 38.833333333333336
+     },
+     {
+      "value": {
+       "value": 46,
+       "unit": "hp"
+      },
+      "label": "HP",
+      "at": 41.333333333333336
+     }
+    ],
+    "light": [
+     {
+      "at": 38.266666666666666,
+      "bike": 1,
+      "room": 0.75,
+      "rim": 0.2,
+      "dur": 0
+     }
+    ]
+   },
+   "end": 42.93333333333333,
+   "show": 38.6
+  },
+  {
+   "id": "seat",
+   "template": "Measure",
+   "start": 42.93333333333333,
+   "camera": [
+    {
+     "at": 42.63333333333333,
+     "focus": "ground",
+     "zoom": 1.24,
+     "on": [
+      1345,
+      940
+     ],
+     "dur": 1
+    }
+   ],
+   "props": {
+    "label": "SEAT HEIGHT",
+    "value": {
+     "value": 31.5,
+     "unit": "in"
+    },
+    "unit": "IN",
+    "at": 43,
+    "valueAt": 43.333333333333336,
+    "to": "seat",
+    "light": [
+     {
+      "at": 43,
+      "bike": 1,
+      "room": 0.9,
+      "rim": 0.3
+     }
+    ]
+   },
+   "end": 45.7,
+   "show": 42.93333333333333
+  },
+  {
+   "id": "warranty",
+   "template": "Rings",
+   "start": 45.7,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.2
+   },
+   "props": {
+    "n": 3,
+    "at": 46.13333333333333,
+    "step": 0.17,
+    "text": "3-YEAR WARRANTY",
+    "textAt": 46.53333333333333,
+    "shots": [
+     {
+      "src": "assets/clips/smooth/rideall-35a90821dd.mp4",
+      "from": 1,
+      "rate": 1,
+      "zoom": [
+       1.04,
+       1.12
+      ],
+      "origin": "0% 70%",
+      "at": 45.7,
+      "show": 45.5,
+      "until": 47.766666666666666
+     }
+    ]
+   },
+   "end": 47.766666666666666,
+   "show": 45.5
+  },
+  {
+   "id": "years",
+   "template": "YearCount",
+   "start": 47.766666666666666,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "from": 2027,
+    "to": 1932,
+    "at": 47.5,
+    "stopAt": 49.333333333333336
+   },
+   "end": 50,
+   "show": 47.53333333333333
+  },
+  {
+   "id": "past",
+   "template": "Footage",
+   "start": 50,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.2
+   },
+   "props": {
+    "shots": [
+     {
+      "src": "assets/clips/smooth/snow-3cfe586e75.png",
+      "still": 0.6,
+      "zoom": [
+       1.04,
+       1.18
+      ],
+      "at": 50,
+      "show": 49.8,
+      "until": 50.833333333333336
+     },
+     {
+      "src": "assets/clips/smooth/royal-27fb322f52.png",
+      "at": 50.833333333333336,
+      "still": 1.3,
+      "zoom": [
+       1.2,
+       1.06
+      ],
+      "join": {
+       "type": "through",
+       "dur": 0.2,
+       "amount": 0.6
+      },
+      "show": 50.63333333333333,
+      "until": 51.766666666666666
+     },
+     {
+      "src": "assets/clips/smooth/factory-eb7a4ab91e.png",
+      "at": 51.766666666666666,
+      "still": 0.3,
+      "zoom": [
+       1.02,
+       1.16
+      ],
+      "join": {
+       "type": "through",
+       "dur": 0.2,
+       "amount": 0.6
+      },
+      "label": "NOT SMALL",
+      "labelAt": 51.9,
+      "size": 170,
+      "show": 51.56666666666667,
+      "until": 52.96666666666667
+     }
+    ]
+   },
+   "end": 52.96666666666667,
+   "show": 49.8
+  },
+  {
+   "id": "map",
+   "template": "CountryMap",
+   "start": 52.96666666666667,
+   "energy": 3,
+   "join": {
+    "type": "through",
+    "dur": 0.25
+   },
+   "props": {
+    "map": "assets/maps/india.json",
+    "at": 52.96666666666667,
+    "swarmAt": 53.53333333333333,
+    "rider": true,
+    "who": "ROYAL ENFIELD",
+    "whoAt": 53.166666666666664,
+    "number": "1.1 MILLION",
+    "numberAt": 54.266666666666666,
+    "landAt": 56.53333333333333,
+    "place": "INDIA",
+    "pinAt": 56.96666666666667,
+    "pin": "CHENNAI",
+    "pinNote": "Royal Enfield's home",
+    "what": "motorcycles sold, April 2025 to March 2026",
+    "unit": "= 1,000 motorcycles, spread evenly",
+    "credit": "Sales: Autocar Professional. Map: Natural Earth",
+    "x": 1290
+   },
+   "end": 58.63333333333333,
+   "show": 52.733333333333334
+  },
+  {
+   "id": "graph",
+   "template": "DotColumns",
+   "start": 58.63333333333333,
+   "energy": 3,
+   "props": {
+    "at": 58.63333333333333,
+    "points": [
+     [
+      2022,
+      521243
+     ],
+     [
+      2023,
+      734840
+     ],
+     [
+      2024,
+      834795
+     ],
+     [
+      2025,
+      902757
+     ],
+     [
+      2026,
+      1107343
+     ]
+    ],
+    "per": 1000,
+    "title": [
+     "MORE THAN",
+     "DOUBLE"
+    ],
+    "titleAt": [
+     58.96666666666667,
+     59.3
+    ],
+    "firstAt": 60.03333333333333,
+    "fillAt": 60.56666666666667,
+    "rideAt": 61.1,
+    "credit": "Sold in India, April to March. One dot = 1,000"
+   },
+   "end": 63.06666666666667,
+   "show": 58.63333333333333
+  },
+  {
+   "id": "launch",
+   "template": "Launch",
+   "start": 63.06666666666667,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.25
+   },
+   "props": {
+    "bike": "triumph-t100",
+    "says": "Triumph",
+    "at": 63.06666666666667,
+    "words": [
+     {
+      "text": "STRONG",
+      "at": 64.06666666666666
+     },
+     {
+      "text": "ACCELERATION",
+      "at": 64.36666666666666
+     }
+    ],
+    "goAt": 65.13333333333334,
+    "name": "TRIUMPH",
+    "nameAt": 65.76666666666667
+   },
+   "end": 66.46666666666667,
+   "show": 62.833333333333336
+  },
+  {
+   "id": "lowest",
+   "template": "Lowest",
+   "start": 66.46666666666667,
+   "energy": 2,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "props": {
+    "small": "CLASSIC TWIN",
+    "smallAt": 67.03333333333333,
+    "rowsAt": 66.63333333333334,
+    "text": "LEAST MONEY",
+    "textAt": 68.03333333333333,
+    "note": "US prices, before fees",
+    "rows": [
+     {
+      "name": "BULLET 650",
+      "value": 7799,
+      "main": true
+     },
+     {
+      "name": "W800",
+      "value": 10999
+     },
+     {
+      "name": "T100",
+      "value": 11495
+     }
+    ],
+    "shots": [
+     {
+      "src": "assets/clips/smooth/ride-1ee15fbfcb.mp4",
+      "from": 2.6,
+      "rate": 0.9,
+      "zoom": [
+       1.02,
+       1.1
+      ],
+      "at": 66.46666666666667,
+      "show": 66.23333333333333,
+      "until": 69.06666666666666
+     }
+    ]
+   },
+   "end": 69.06666666666666,
+   "show": 66.23333333333333
+  },
+  {
+   "id": "final",
+   "template": "Reveal",
+   "start": 69.06666666666666,
+   "energy": 3,
+   "join": {
+    "type": "through",
+    "dur": 0.22
+   },
+   "camera": [
+    {
+     "at": 68.43333333333334,
+     "focus": "ground",
+     "zoom": 1.02,
+     "on": [
+      960,
+      925
+     ],
+     "dur": 0
+    },
+    {
+     "at": 68.83333333333333,
+     "focus": "ground",
+     "zoom": 1.2,
+     "on": [
+      960,
+      938
+     ],
+     "dur": 1.8
+    }
+   ],
+   "props": {
+    "kicker": "ROYAL ENFIELD",
+    "name": "BULLET",
+    "number": "650",
+    "at": 69,
+    "nameAt": [
+     69.16666666666667,
+     69.43333333333334
+    ],
+    "sweep": [
+     69.43333333333334
+    ],
+    "light": [
+     {
+      "at": 68.43333333333334,
+      "bike": 0.6,
+      "room": 0.7,
+      "rim": 0.8,
+      "dur": 0
+     },
+     {
+      "at": 68.93333333333334,
+      "bike": 1,
+      "room": 1,
+      "rim": 0.25,
+      "dur": 0.5
+     }
+    ]
+   },
+   "end": 71.63333333333334,
+   "show": 68.83333333333333
+  }
+ ],
+ "music": {
+  "at": 56.53333333333333
+ }
+}

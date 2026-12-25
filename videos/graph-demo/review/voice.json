@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "script_made_from_recording": false,
+ "was_seconds": 48.18,
+ "now_seconds": 46.36,
+ "pauses_changed": [
+  {
+   "after": "million.",
+   "at": 14.77,
+   "was": 1.04,
+   "now": 0.87,
+   "why": "topic"
+  },
+  {
+   "after": "rivals?",
+   "at": 18.29,
+   "was": 1.04,
+   "now": 0.87,
+   "why": "topic"
+  },
+  {
+   "after": "torque.",
+   "at": 35.11,
+   "was": 0.56,
+   "now": 0.43,
+   "why": "sentence"
+  },
+  {
+   "after": "Kawasaki.",
+   "at": 41.66,
+   "was": 1.05,
+   "now": 0.87,
+   "why": "topic"
+  }
+ ],
+ "please_check": [
+  {
+   "at": 37.75,
+   "script": "for the",
+   "heard": "foot",
+   "type": "different words"
+  }
+ ],
+ "words_same_after_editing_%": 100.0,
+ "words_a_minute": 124
+}

@@ -1,0 +1,6 @@
+# made by running or installing clipfinder
+data/cache/
+data/clips/
+*.egg-info/
+build/
+dist/

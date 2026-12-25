@@ -1,0 +1,74 @@
+# Bike websites that picfinder searches first. To add one, copy a block. Only host is required.
+#   brands   the brands a manufacturer makes. Leave out for news and spec sites, which cover every brand
+#   maps     which of the site's page lists (sitemaps) to read, as a pattern
+#   bigger   turns a link to a small copy of a picture into a larger one: [pattern, replacement]
+# The site's own rules (robots.txt), including how long to wait between requests, are always followed.
+
+[[site]]
+host = "www.royalenfield.com"
+brands = ["enfield"]
+maps = "/(in|uk|us)/en/"
+
+[[site]]
+host = "www.ktm.com"
+brands = ["ktm"]
+maps = "(asia-in|europe-gb|africa-za)-en"
+
+[[site]]
+host = "www.tvsmotor.com"
+brands = ["tvs"]
+maps = "premium|commuter|international|page|product"
+
+[[site]]
+host = "www.heromotocorp.com"
+brands = ["hero"]
+maps = "en-in/sitemap"
+bigger = ["width=\\d+", "width=2000"]
+
+[[site]]
+host = "www.yamaha-motor-india.com"
+brands = ["yamaha"]
+
+[[site]]
+host = "www.honda2wheelersindia.com"
+brands = ["honda"]
+maps = "sitemap\\.xml$"
+
+[[site]]
+host = "www.triumphmotorcycles.in"
+brands = ["triumph"]
+maps = "\\.in/sitemap"
+
+[[site]]
+host = "www.ducati.com"
+brands = ["ducati"]
+maps = "sitemap(-products|-bikearchive)?-(in|ww)-en"
+
+[[site]]
+host = "www.bimota.com"
+brands = ["bimota"]
+bigger = ["width=\\d+", "width=2000"]
+
+[[site]]
+host = "www.bajajauto.com"
+brands = ["bajaj"]
+maps = "\\.com/sitemap"
+
+[[site]]
+host = "www.motorcyclenews.com"
+maps = "review|article"
+bigger = ["/\\d+x\\d+/", "/1600x0/"]
+
+[[site]]
+host = "www.cycleworld.com"
+maps = "wp-sitemap-posts"
+bigger = ["\\?(fit|w|resize)=.*", ""]
+
+[[site]]
+host = "www.bennetts.co.uk"
+bigger = ["([?&])w=\\d+", "\\1w=2000"]
+
+[[site]]
+host = "www.bikewale.com"
+maps = "general|bw-index|model|news|review|image"
+bigger = ["/\\d+x\\d+/", "/1920x1080/"]
