@@ -57,6 +57,20 @@ Movement always has a cause. If nothing pushed it, it should not move.
 **Core** scenes belong to the channel. Choose from them freely in any video, usually three to six, and adapt them: `Suspense`, `Reveal`, `Parts`, `Engine`, `Measure`, `BigBehind`, `Bars`,
 `Curve`, `PhotoDepth`, `HonestPart`, `Price`, `Footage`. Change the part, the side, the order, the light and what comes before. Never two alike in a row.
 
+**Showing a part.** When the voice names a part, choose by what is said about it:
+
+| The voice | Show |
+|---|---|
+| gives numbers about the engine | `Engine`: close, the rest dark, figures beside it |
+| goes through several parts, or names one in passing | `Parts`, about 1.5 s each, on the exact word |
+| gives a size | `Measure` |
+| says how it feels, sounds or is made | real close-up footage or a photo of that part |
+| says what is wrong with it | the part alone in cold light, few words |
+| does not name a part | no part. Do not point at things nobody is talking about |
+
+A part comes back a second time only if there is something new to say. The point must exist in the bike's rig; if it does not, add it there.
+If the part cannot be seen from the side the bike is photographed from, use footage.
+
 **Signature** scenes are remembered, and lose their power when repeated. They are all the others: `CountryMap`, `DotColumns`, `Garage`, `Balance`, `Versus`,
 `Weight`, `Race`, `Duel`, `Split`, `Rings`, `YearCount`, `Launch`, `Lowest`. Use at most two from the last video, once each.
 
