@@ -138,7 +138,7 @@ y = np.zeros(0, np.float32); tmap = []
 room = x[(lambda q: slice(q * HOP, (q + 20) * HOP))(int(np.argmin(np.convolve(db, np.ones(20), "valid"))))]
 for a, b in keep:
     seg = x[a * HOP:b * HOP].copy()
-    for at, extra in [q for q in adds if a < q[0] < b]:  # a longer pause is filled with the room's own quiet
+    for at, extra in sorted((q for q in adds if a < q[0] < b), reverse=True):  # a longer pause is filled with the room's own quiet. Last one first: an earlier one would move the place of the later one
         k = (at - a) * HOP; seg = np.r_[seg[:k], np.resize(np.r_[room, room[::-1]], int(extra * SR)), seg[k:]]
     if len(y):
         k = min(FADE, len(y), len(seg)); r = np.linspace(0, np.pi / 2, k, dtype=np.float32); y[-k:] = y[-k:] * np.cos(r) + seg[:k] * np.sin(r); tmap.append((a / 100, (len(y) - k) / SR)); y = np.r_[y, seg[k:]]
@@ -154,6 +154,10 @@ with wave.open(str(tmp), "wb") as f: f.setparams((1, 2, SR, 0, "NONE", "")); f.w
 m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(tmp), "-af", "loudnorm=I=-17:TP=-2:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr; m = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
 gain = min(-17 - float(m["input_i"]), 20); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"volume={gain:.2f}dB,alimiter=limit=0.79:level=false", "-ar", str(SR), str(out / "voice.wav")], check=True); tmp.unlink()  # one even gain: the performance is not squashed
 
+# ---------- does a long silence cover a word? Then it cuts a phrase in two ----------
+z = load(out / "voice.wav", SR); z = 20 * np.log10(np.sqrt((z[:len(z) // HOP * HOP].reshape(-1, HOP) ** 2).mean(1)) + 1e-7)
+stray = [{"at": round(a / 100, 2), "until": round(b / 100, 2), "word": w["w"]} for a, b in runs(z < gate + gain) if b - a > 50 for w in words if min(b / 100, w["e"]) - max(a / 100, w["s"]) > .6 * (w["e"] - w["s"])]
+
 # ---------- listen again: did every word survive? ----------
 plain = lambda q: "".join(k for k in q if k.isalpha() and k not in NUM and k not in ("cc", "cubic", "centimeter", "centimeters", "dollar", "dollars", "hundred", "thousand", "point"))  # numbers and units are written in too many ways to compare
 done_audio, same = load(out / "voice.wav", 16000), 0
@@ -164,6 +168,7 @@ if rec.resolve().parent != out.resolve() or not rec.stem.startswith("voice-origi
 for l in lines:
     l["words"] = [{k: w[k] for k in ("w", "s", "e", "guess") if k in w} for w in words if w["line"] == l["line"]]; l["start"], l["end"] = l["words"][0]["s"], l["words"][-1]["e"]; l.pop("topic")
 dur = round(len(y) / SR, 2); (out / "timing.json").write_text(json.dumps({"duration": dur, "lines": lines}, indent=1))
-rep = {"ok": same > .93, "script_made_from_recording": made, "was_seconds": round(len(x) / SR, 2), "now_seconds": dur, "pauses_changed": changes, "please_check": odd, "words_same_after_editing_%": round(same * 100, 1), "words_a_minute": round(len(words) / (dur / 60))}
+rep = {"ok": same > .93 and not stray, "script_made_from_recording": made, "was_seconds": round(len(x) / SR, 2), "now_seconds": dur, "pauses_changed": changes, "please_check": odd, "words_same_after_editing_%": round(same * 100, 1), "words_a_minute": round(len(words) / (dur / 60))}
+if stray: rep["error"], rep["silence_inside_a_phrase"] = "A silence cuts a phrase in two. Listen to voice.wav there.", stray
 if same <= .93: rep["error"] = "Some words sound different after editing. Listen to voice.wav."
 (video / "review/voice.json").write_text(json.dumps(rep, indent=1)); done(rep, 0 if rep["ok"] else 1)

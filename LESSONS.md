@@ -67,3 +67,4 @@ A check is better than a note, so add one wherever a computer can see the proble
 | `sound` failed on a video without a voice | loudness of silence is not a number, and JSON cannot hold that | the value is left empty | |
 | The storyboard would be empty on a Mac | it wrote times with ffmpeg's `drawtext`, which many ffmpeg builds do not have | `board.py` draws it | `setup.sh check` |
 | Between a lone part and the next one the bike flashed bright | the dark ended before the next light came | the dark lasts until the next part has its light | |
+| A silence cut "four years earlier" in two | two pauses made longer close together: the first moved the sound, and the second was still put at its old place | `voice.py` puts in the last pause first | `voice` fails when a long silence covers a word |
